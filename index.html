@@ -1,0 +1,2314 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcfaf6">
+  <meta name="description" content="Сборка мужской одежды по фото кроя, выбор обработки и справочник технологических узлов.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ателье">
+  <title>Ателье — справочник портного</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.png">
+  <style>:root {
+  color-scheme: light;
+  --paper: #fcfaf6;
+  --white: #fffdfa;
+  --ink: #292019;
+  --muted: #68594e;
+  --rust: #9c3d2c;
+  --rust-dark: #793023;
+  --border: #e8dfd3;
+  --serif: Georgia, "Times New Roman", serif;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--paper);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 280px; }
+button, input { font: inherit; }
+button { cursor: pointer; color: inherit; }
+a { color: var(--rust-dark); }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #ae5140; outline-offset: 3px; }
+svg { width: 21px; height: 21px; display: block; flex-shrink: 0; }
+.frame { width: min(1280px, calc(100% - 88px)); margin-inline: auto; }
+.top { border-bottom: 1px solid var(--border); background: var(--paper); }
+.bar { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; color: var(--ink); text-decoration: none; font: bold 1.65rem/1 var(--serif); }
+.brand-icon { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 12px; color: white; background: var(--rust); }
+.brand-icon svg { width: 23px; height: 23px; }
+.brand-suffix { font: 500 .85rem/1.2 system-ui, sans-serif; color: var(--muted); padding-left: 13px; border-left: 1px solid #dcd0c1; margin-left: 2px; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.button, .icon-button { display: inline-flex; align-items: center; justify-content: center; background: transparent; gap: .55em; border: 0; border-radius: 9px; }
+.top-button { min-height: 44px; padding: 8px 12px; font-size: .9rem; font-weight: 600; white-space: nowrap; }
+.top-button:hover, .top-button[aria-pressed="true"], .icon-button:hover { background: #f1e8dc; }
+.top-button[aria-pressed="true"] { color: var(--rust-dark); }
+.icon-button { width: 44px; height: 44px; padding: 0; flex-shrink: 0; }
+.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: 1.05fr 1fr; overflow: hidden; min-height: 365px; margin-block: 34px 38px; border-radius: 22px; background: #eee2d0; border: 1px solid #e8dbca; }
+.hero-copy { z-index: 1; align-self: center; padding: 38px clamp(28px, 4vw, 58px); }
+.hero h1 { margin: 0; font: 500 clamp(3rem, 5.1vw, 5.2rem)/.99 var(--serif); letter-spacing: -.056em; }
+.hero p { color: #57463b; margin: 21px 0 24px; max-width: 35ch; font-size: 1.04rem; line-height: 1.48; }
+.hero-image { width: 100%; height: 100%; position: absolute; inset: 0 0 0 auto; width: 49%; object-fit: cover; object-position: 52% 56%; }
+.search { display: flex; align-items: center; gap: 11px; padding: 4px 5px 4px 16px; min-height: 56px; width: 100%; max-width: 455px; background: #fffdf9; border-radius: 10px; border: 1px solid #d8c6b3; box-shadow: 0 3px 12px #58391f0a; }
+.search:focus-within { outline: 2px solid var(--rust); outline-offset: 2px; }
+.search-icon { color: var(--rust); }
+.search input { width: 100%; min-width: 0; flex: 1; background: transparent; border: 0; outline: 0; min-height: 44px; padding: 0 5px 0 0; color: var(--ink); }
+.search input:focus-visible { outline: 0; }
+.search input::placeholder { color: #78685b; }
+.search input::-webkit-search-cancel-button { display: none; }
+.directory { display: grid; grid-template-columns: 245px minmax(0, 1fr); gap: 28px; align-items: start; }
+.sidebar { border: 1px solid var(--border); border-radius: 15px; padding: 17px 11px 11px; background: var(--white); }
+.sidebar h2 { font-size: 1rem; margin: 1px 10px 12px; font-weight: 680; }
+.categories { display: flex; flex-direction: column; gap: 3px; }
+.category { padding: 8px 9px; width: 100%; min-height: 44px; border: 1px solid transparent; border-radius: 8px; background: transparent; display: flex; align-items: center; text-align: left; gap: 9px; color: var(--muted); font-size: .875rem; line-height: 1.22; }
+.category svg { width: 18px; height: 18px; }
+.category:hover { background: #f6f0e7; color: var(--ink); }
+.category[aria-pressed="true"] { background: #f3e5da; color: var(--rust-dark); border-color: #efdfd2; font-weight: 680; }
+.category-count { font-size: .82rem; margin-left: auto; opacity: .9; font-variant-numeric: tabular-nums; }
+.content-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 15px; min-height: 35px; }
+.content-head h2 { margin: 0; font: 500 clamp(1.7rem, 3vw, 2.25rem)/1.08 var(--serif); letter-spacing: -.034em; }
+#results-count { color: var(--muted); font-size: .87rem; white-space: nowrap; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { position: relative; border: 1px solid var(--border); background: var(--white); border-radius: 14px; overflow: hidden; min-width: 0; transition: border-color .2s, box-shadow .2s; }
+.card:hover, .card:focus-within { border-color: #caa38e; box-shadow: 0 6px 21px #5e362414; }
+.card-main { display: block; width: 100%; height: 100%; padding: 0; text-align: left; border: 0; background: transparent; }
+.card-main:focus-visible { outline-offset: -3px; }
+.card-body { padding: 15px 16px 18px; min-height: 132px; }
+.eyebrow { color: var(--rust-dark); font-size: .72rem; font-weight: 720; letter-spacing: .075em; text-transform: uppercase; }
+.card h3 { margin: 5px 0 6px; font: bold 1.23rem/1.14 var(--serif); }
+.card p { font-size: .885rem; line-height: 1.44; margin: 0; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.card canvas { display: block; width: 100%; height: auto; aspect-ratio: 320 / 176; }
+.card-bookmark { position: absolute; top: 8px; right: 8px; border: 1px solid #ffffffb3; background: #fffdf6de; color: #59382c; }
+.card-bookmark[aria-pressed="true"], .detail-save[aria-pressed="true"] { color: var(--rust-dark); }
+.card-bookmark[aria-pressed="true"] svg, .detail-save[aria-pressed="true"] svg, #favorites[aria-pressed="true"] svg { fill: currentColor; }
+.empty { padding: 48px 20px; text-align: center; border: 1px dashed #dccbbb; border-radius: 15px; }
+.empty > span { display: inline-flex; color: var(--rust); }
+.empty h3 { margin: 10px 0 0; font: bold 1.48rem/1.2 var(--serif); }
+.empty p { margin: 8px 0 20px; color: var(--muted); }
+.primary { color: #fff; background: var(--rust); min-height: 44px; padding: 9px 16px; font-weight: 650; }
+.primary:hover { background: var(--rust-dark); }
+.footer { margin-top: 40px; border-top: 1px solid var(--border); min-height: 70px; padding-block: 12px; display: flex; gap: 14px; align-items: center; justify-content: space-between; color: var(--muted); font-size: .875rem; }
+.footer-actions { display: flex; flex-wrap: wrap; gap: 5px 12px; }
+.text-button { padding: 7px; color: var(--rust-dark); text-align: left; text-decoration: underline; text-underline-offset: .17em; min-height: 44px; }
+.text-button:hover { background: #f2e8dd; }
+dialog { padding: 0; color: var(--ink); border: 1px solid var(--border); border-radius: 19px; background: var(--white); width: min(690px, calc(100% - 34px)); max-height: min(850px, calc(100% - 34px)); }
+dialog::backdrop { background: #2e1d15a3; }
+body:has(dialog[open]) { overflow: hidden; }
+.dialog-shell { position: relative; min-height: 110px; padding: 28px clamp(18px, 5vw, 36px) 34px; }
+.close-dialog { position: absolute; z-index: 2; inset: 12px 12px auto auto; background: #f4ede3; }
+.detail-title { padding-right: 40px; margin: 5px 0 11px; font: 500 clamp(1.85rem, 5vw, 2.65rem)/1.06 var(--serif); letter-spacing: -.04em; }
+.detail-desc { color: var(--muted); margin: 0 0 15px; line-height: 1.55; }
+.detail-figure { margin: 16px 0 21px; }
+.detail-figure canvas { width: 100%; height: auto; display: block; border-radius: 12px; }
+.detail-figure figcaption { margin-top: 7px; color: var(--muted); font-size: .875rem; line-height: 1.45; }
+.legend { color: var(--muted); font-size: .85rem; display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+.legend-key { display: inline-block; flex: 0 0 20px; border-top: 2px dashed #9c3d2c; }
+.detail-save { min-height: 44px; padding: 7px 12px; border: 1px solid var(--border); font-size: .9rem; font-weight: 650; }
+.detail-save:hover { background: #f2e8df; }
+.detail-label { font-size: 1.04rem; margin: 18px 0 6px; }
+.detail-section { line-height: 1.53; margin: 0; }
+.steps { margin: 0; padding-left: 1.5rem; }
+.steps li { padding-left: .25em; margin: 7px 0; }
+.steps li::marker { color: var(--rust-dark); font-weight: 700; }
+.quality { padding: 14px; border-radius: 10px; background: #f0eee3; margin-top: 18px; }
+.quality .detail-label { margin-top: 0; }
+.source { margin: 16px 0 0; display: inline-block; font-size: .9rem; }
+.source-list { padding-inline-start: 1.35rem; margin-bottom: 0; }
+.source-list li { margin-block: 8px; line-height: 1.45; }
+.offline-status { line-height: 1.45; padding: 12px; border-radius: 8px; background: #f1ebdf; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0; }
+@media (max-width: 1130px) {
+  .frame { width: calc(100% - 54px); }
+  .directory { grid-template-columns: 208px minmax(0, 1fr); gap: 19px; }
+  .cards { gap: 12px; }
+  .card-body { padding-inline: 12px; }
+}
+@media (max-width: 930px) {
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { min-height: 320px; }
+}
+@media (max-width: 720px) {
+  .frame { width: calc(100% - 32px); }
+  .bar { min-height: 65px; }
+  .brand { font-size: 1.48rem; gap: 8px; }
+  .brand-icon { width: 35px; height: 35px; }
+  .brand-suffix { display: none; }
+  .top-button { padding-inline: 8px; }
+  .hero { margin-block: 20px 21px; min-height: 0; grid-template-columns: 1fr; border-radius: 16px; }
+  .hero-copy { padding: 25px 20px 20px; }
+  .hero h1 { font-size: clamp(2.6rem, 8.7vw, 4.3rem); }
+  .hero p { margin: 11px 0 15px; font-size: .99rem; }
+  .hero-image { position: static; width: 100%; height: 118px; object-position: 52% 53%; }
+  .search { min-height: 51px; max-width: unset; }
+  .directory { display: block; }
+  .sidebar { padding: 0; border: 0; background: transparent; margin-bottom: 19px; }
+  .sidebar h2 { margin: 0 0 8px; }
+  .categories { display: flex; flex-direction: row; overflow-x: auto; gap: 7px; padding: 4px 4px 7px; margin-inline: -4px; scrollbar-width: thin; }
+  .category { width: auto; white-space: nowrap; padding: 8px 11px; border-color: var(--border); background: var(--white); }
+  .category-count { display: none; }
+  .card-body { min-height: 124px; }
+  .content-head { min-height: 28px; margin-bottom: 12px; }
+  .footer { margin-top: 26px; align-items: flex-start; flex-direction: column; gap: 3px; }
+  .footer-actions { margin-left: -7px; }
+}
+@media (max-width: 410px) {
+  .top-actions { gap: 4px; }
+  .top-button .action-text { display: none; }
+  .top-button { width: 44px; }
+  .card h3 { font-size: 1.13rem; }
+  .card-body { min-height: 111px; }
+}
+@media (max-width: 350px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card-body { min-height: 96px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+
+.main-nav { display: flex; gap: 5px; align-items: center; }
+.main-nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 8px; text-decoration: none; font-weight: 640; font-size: .9rem; color: var(--muted); white-space: nowrap; }
+.main-nav a[aria-current="page"] { color: var(--rust-dark); background: #f3e5da; }
+.main-nav a:hover { background: #f2e9df; }
+#studio { min-height: 65vh; }
+.studio-hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); align-items: center; gap: clamp(20px, 5vw, 68px); background: #eee2d0; border: 1px solid #e8dbca; border-radius: 21px; padding: clamp(18px, 4vw, 52px); margin-block: 34px 32px; }
+.studio-intro h1 { margin: 0; font: 500 clamp(2.5rem, 5.3vw, 5.1rem)/1.01 var(--serif); letter-spacing: -.056em; }
+.studio-intro > p { line-height: 1.5; color: #594a3e; max-width: 39ch; margin: 17px 0 23px; }
+.studio-progress { display: flex; flex-wrap: wrap; gap: 8px 13px; }
+.studio-progress span { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: .83rem; font-weight: 580; }
+.studio-progress b { width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #cdb9a4; font-size: .75rem; }
+.studio-progress [aria-current="step"] { color: var(--rust-dark); }
+.studio-progress [aria-current="step"] b { background: var(--rust); border-color: var(--rust); color: white; }
+.photo-panel { background: var(--white); border: 1px solid #e6d9c9; border-radius: 15px; padding: 11px; }
+.photo-drop { padding: clamp(16px, 3vw, 26px) 12px; border: 1px dashed #caa58d; border-radius: 11px; text-align: center; }
+.photo-drop.dragging { background: #f8e9dc; outline: 2px solid var(--rust); }
+.photo-icon { display: inline-grid; place-items: center; width: 47px; height: 47px; border-radius: 12px; background: #f0dfd0; color: var(--rust-dark); }
+.photo-icon svg { width: 25px; height: 25px; }
+.photo-drop h2 { margin: 8px 0 6px; font: 500 1.6rem/1.14 var(--serif); }
+.photo-drop p { margin: 0 auto 15px; line-height: 1.42; max-width: 34ch; color: var(--muted); font-size: .91rem; }
+.photo-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.photo-actions svg { width: 17px; height: 17px; }
+.outline { border: 1px solid #d9c8b7; background: var(--white); color: var(--rust-dark); min-height: 44px; padding: 6px 12px; font-weight: 640; }
+.outline:hover { background: #f6e8df; }
+.photo-actions .button { font-size: .875rem; padding-inline: 10px; }
+.photo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; justify-content: space-between; font-size: .78rem; color: var(--muted); padding: 3px 4px 0; }
+.photo-meta .text-button { font-size: .83rem; }
+.example-picker { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 5px 6px; }
+.example-picker .outline { font-size: .82rem; padding: 4px 8px; min-height: 38px; }
+.photo-preview { background: #e8e1d3; border-radius: 9px; overflow: hidden; }
+#cut-preview { display: block; width: 100%; max-height: 380px; object-fit: contain; }
+#cut-preview.pick-background { cursor: crosshair; }
+.studio-error { color: #842e20; line-height: 1.4; margin: 8px; font-size: .9rem; }
+.studio-box { border: 1px solid var(--border); border-radius: 16px; padding: clamp(16px, 3vw, 28px); background: var(--white); margin-block: 0 24px; scroll-margin-top: 12px; }
+.studio-box h2, .wardrobe h2 { font: 500 clamp(1.7rem, 3.2vw, 2.45rem)/1.12 var(--serif); margin: 0; letter-spacing: -.036em; }
+.recognition { display: grid; grid-template-columns: 1.12fr .88fr; gap: 23px; }
+.muted { color: var(--muted); line-height: 1.48; margin: 8px 0 10px; font-size: .94rem; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 7px; }
+.suggestions .button { text-align: left; }
+.manual-form { align-self: center; }
+.manual-form label, .treatment label { display: block; font-size: .9rem; font-weight: 650; margin-bottom: 5px; }
+.manual-input { display: flex; gap: 7px; }
+.manual-input input, .wardrobe-search input { font: inherit; border: 1px solid #ddd0c2; background: #fffdfa; border-radius: 8px; min-height: 44px; color: var(--ink); min-width: 0; padding: 6px 10px; width: 100%; }
+.wardrobe { margin-top: 25px; }
+.wardrobe-heading { display: flex; justify-content: space-between; gap: 15px; align-items: center; }
+.wardrobe-heading p { color: var(--muted); margin: 5px 0 0; }
+.wardrobe-search { display: flex; align-items: center; position: relative; width: min(100%, 300px); }
+.wardrobe-search > span:first-child { position: absolute; left: 10px; color: var(--rust); }
+.wardrobe-search input { padding-left: 37px; }
+.wardrobe-filters { display: flex; overflow: auto; gap: 8px; margin-block: 15px 13px; padding: 4px 4px 7px; margin-inline: -4px; scrollbar-width: thin; }
+.wardrobe-filters button { width: auto; white-space: nowrap; background: var(--white); border-color: var(--border); }
+.garment-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.garment-card { position: relative; border: 1px solid var(--border); border-radius: 13px; background: var(--white); overflow: hidden; }
+.garment-card:hover { border-color: #b88871; box-shadow: 0 5px 16px #58302517; }
+.garment-card canvas, .config-image canvas { display: block; width: 100%; height: auto; aspect-ratio: 320 / 176; }
+.garment-card-body { padding: 12px 14px 15px; }
+.garment-card h3 { font: bold 1.21rem/1.12 var(--serif); margin: 3px 0 6px; }
+.garment-card p { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.42; }
+.garment-card button { padding: 0; color: inherit; font: inherit; background: none; border: 0; text-align: left; }
+.garment-card button::after { content: ""; position: absolute; inset: 0; }
+.config-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 26%); gap: 18px; align-items: start; }
+.config-image { overflow: hidden; border-radius: 10px; }
+.config-pieces { font-size: .93rem; margin: 8px 0 12px; line-height: 1.47; }
+.treatments { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 8px 0 12px; }
+.treatment select { width: 100%; min-height: 44px; min-width: 0; border: 1px solid #ddd0c2; border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit; padding: 6px 8px; }
+.config-note { color: var(--muted); line-height: 1.45; font-size: .89rem; margin-block: 6px 15px; }
+.plan-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.plan-caption { color: var(--muted); font-size: .89rem; margin: 5px 0 0; line-height: 1.45; }
+.plan-bar { height: 6px; margin-top: 8px; border-radius: 8px; background: #eadfd1; width: min(230px, 100%); overflow: hidden; }
+.plan-bar span { display: block; height: 100%; border-radius: inherit; background: #827954; }
+.plan-list { margin: 0; padding: 0; list-style: none; }
+.plan-step { border-top: 1px solid var(--border); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 10px; padding: 13px 0; }
+.plan-step input { accent-color: var(--rust); width: 21px; height: 21px; margin: 4px 3px 0 0; }
+.plan-step label { display: inline-block; font-weight: 720; line-height: 1.3; cursor: pointer; }
+.plan-step p { max-width: 76ch; font-size: .94rem; line-height: 1.48; margin: 5px 0; }
+.step-card { align-items: stretch; display: grid; grid-template-columns: minmax(0, 1fr) minmax(100px, 155px); gap: 12px; }
+.step-art { background: #efe7d8; border: 0; padding: 0; border-radius: 8px; overflow: hidden; align-self: start; }
+.step-art canvas { display: block; width: 100%; height: auto; }
+.step-quality { color: var(--muted); }
+.plan-sources { margin-top: 6px; border-top: 1px solid var(--border); padding-top: 10px; }
+.plan-sources a { font-size: .89rem; }
+.plan-sources summary { cursor: pointer; min-height: 40px; padding-top: 7px; font-weight: 650; }
+@media (max-width: 980px) {
+  .brand-suffix { display: none; }
+  .garment-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .bar { flex-wrap: wrap; gap: 0 9px; padding-top: 8px; }
+  .main-nav { order: 3; width: 100%; margin-block: 4px 6px; }
+  .main-nav a { min-height: 42px; }
+  .studio-hero { grid-template-columns: 1fr; margin-block: 18px 22px; gap: 16px; }
+  .studio-intro > p { margin-block: 9px 13px; }
+  .recognition { grid-template-columns: 1fr; gap: 13px; }
+  .wardrobe-heading { flex-wrap: wrap; }
+  .wardrobe-search { width: 100%; }
+  .garment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .garment-card-body { padding: 9px 9px 12px; }
+  .garment-card h3 { font-size: 1.07rem; }
+  .garment-card p { font-size: .84rem; }
+  .treatments { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 440px) {
+  .studio-hero { padding: 14px; }
+  .studio-intro h1 { font-size: clamp(2.14rem, 8.6vw, 2.8rem); }
+  .studio-progress { gap: 5px 9px; }
+  .studio-progress span { font-size: .74rem; }
+  .photo-actions { flex-direction: column; }
+  .photo-meta { justify-content: center; }
+  .treatments, .config-header { grid-template-columns: 1fr; }
+  .config-image { max-width: 185px; }
+  .plan-heading { align-items: flex-start; }
+  .step-card { grid-template-columns: 1fr; }
+  .step-art { max-width: 150px; }
+}
+</style>
+</head>
+<body>
+  <header class="top">
+    <div class="frame bar">
+      <a class="brand" href="#" aria-label="Ателье — главная"><span class="brand-icon" data-icon="spool"></span>Ателье<span class="brand-suffix">Справочник портного</span></a>
+      <nav class="main-nav" aria-label="Разделы приложения">
+        <a href="#studio" id="studio-link">Сборка по фото</a>
+        <a href="#reference" id="reference-link">Справочник узлов</a>
+      </nav>
+      <nav class="top-actions" aria-label="Быстрые действия">
+        <button id="favorites" class="button top-button" type="button" aria-label="Избранное" aria-pressed="false"><span data-icon="bookmark"></span><span class="action-text">Избранное</span></button>
+        <button id="install" class="button top-button" type="button" aria-label="Как добавить на iPhone"><span data-icon="phone"></span><span class="action-text">На iPhone</span></button>
+      </nav>
+    </div>
+  </header>
+  <main class="frame" id="studio">
+    <section class="studio-hero" aria-labelledby="studio-title">
+      <div class="studio-intro">
+        <h1 id="studio-title">Соберите изделие<br>по фото кроя</h1>
+        <p>Покажите детали, подтвердите изделие и выберите обработку. «Ателье» составит порядок пошива.</p>
+        <div class="studio-progress" aria-label="Этапы работы">
+          <span data-stage="photo"><b>1</b>Фото кроя</span>
+          <span data-stage="choice"><b>2</b>Изделие</span>
+          <span data-stage="plan"><b>3</b>План сборки</span>
+        </div>
+      </div>
+      <div class="photo-panel">
+        <div id="photo-start">
+          <div class="photo-drop" id="photo-drop">
+            <span class="photo-icon" data-icon="camera"></span>
+            <h2>Добавьте фото кроя</h2>
+            <p>Снимите сверху на однотонном фоне. Оставьте промежутки между деталями и по краям кадра.</p>
+            <div class="photo-actions">
+              <button type="button" class="button primary" id="shoot"><span data-icon="camera"></span>Сфотографировать</button>
+              <button type="button" class="button outline" id="pick"><span data-icon="gallery"></span>Из галереи</button>
+            </div>
+          </div>
+          <div class="photo-meta">
+            <span>Фото обрабатывается на устройстве</span>
+            <button type="button" class="button text-button" id="sample-button">Попробовать на примере</button>
+          </div>
+          <div class="example-picker" id="examples" hidden></div>
+        </div>
+        <div id="photo-loaded" hidden>
+          <div class="photo-preview"><canvas id="cut-preview" aria-label="Фото кроя с обнаруженными контурами" role="img"></canvas></div>
+          <div class="photo-meta photo-tools">
+            <button type="button" class="button text-button" id="replace-photo">Выбрать другое фото</button>
+            <button type="button" class="button text-button" id="shoot-again">Новый снимок</button>
+            <button type="button" class="button text-button" id="remove-photo">Убрать фото</button>
+          </div>
+        </div>
+        <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+        <input id="gallery-input" type="file" accept="image/*" hidden>
+        <p id="photo-error" class="studio-error" role="status" hidden></p>
+      </div>
+    </section>
+    <section id="recognition" class="studio-box recognition" aria-labelledby="recognition-title" hidden>
+      <div>
+        <h2 id="recognition-title">Подтвердите изделие</h2>
+        <p id="recognition-message" class="muted" role="status" aria-live="polite"></p>
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+      <form class="manual-form" id="manual-form">
+        <label for="garment-name">Другое изделие</label>
+        <div class="manual-input">
+          <input id="garment-name" name="garment" placeholder="Например, рубашка со стойкой" maxlength="90" autocomplete="off" enterkeyhint="search">
+          <button type="submit" class="button outline">Найти</button>
+        </div>
+        <p id="manual-message" class="muted" role="status" hidden></p>
+        <div id="manual-matches" class="suggestions"></div>
+        <button id="sample-background" type="button" class="button text-button" hidden>Повторить анализ по указанному фону</button>
+      </form>
+    </section>
+    <section id="garment-config" class="studio-box" aria-labelledby="config-title" hidden>
+      <div id="config-body"></div>
+    </section>
+    <section id="assembly-plan" class="studio-box" aria-labelledby="plan-title" hidden>
+      <div id="plan-body"></div>
+    </section>
+    <section class="wardrobe" aria-labelledby="wardrobe-title">
+      <div class="wardrobe-heading">
+        <div>
+          <h2 id="wardrobe-title">Мужской гардероб</h2>
+          <p>Можно сразу выбрать изделие вручную.</p>
+        </div>
+        <label class="wardrobe-search">
+          <span data-icon="search"></span><span class="visually-hidden">Поиск по изделиям</span>
+          <input id="wardrobe-query" type="search" placeholder="Название изделия" autocomplete="off">
+        </label>
+      </div>
+      <nav id="wardrobe-filters" aria-label="Виды изделий" class="wardrobe-filters"></nav>
+      <div id="wardrobe-cards" class="garment-grid"></div>
+      <p class="muted" id="wardrobe-empty" hidden>По этому запросу ничего не найдено.</p>
+    </section>
+  </main>
+  <main class="frame" id="reference" hidden>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">Справочник<br>портного</h1>
+        <p>Технологические узлы одежды со схемами и пошаговой обработкой.</p>
+        <form class="search" role="search" autocomplete="off">
+          <label for="query" class="visually-hidden">Поиск по узлам</label>
+          <span data-icon="search" class="search-icon"></span>
+          <input id="query" type="search" placeholder="Например, потайная молния" enterkeyhint="search">
+          <button id="clear" class="icon-button" type="button" aria-label="Очистить поиск" hidden data-icon="close"></button>
+        </form>
+      </div>
+      <img class="hero-image" src="hero.jpg" alt="" width="1536" height="1024" fetchpriority="high">
+    </section>
+    <section class="directory" id="catalog" aria-label="Каталог узлов">
+      <aside class="sidebar">
+        <h2>Разделы</h2>
+        <nav class="categories" id="categories" aria-label="Разделы каталога"></nav>
+      </aside>
+      <div class="content">
+        <div class="content-head" id="results-head">
+          <h2 id="results-title">Все узлы</h2>
+          <span id="results-count" role="status" aria-live="polite"></span>
+        </div>
+        <div class="cards" id="cards"></div>
+        <div id="empty" class="empty" hidden>
+          <span data-icon="search"></span>
+          <h3 id="empty-title"></h3>
+          <p id="empty-text"></p>
+          <button class="button primary" id="reset" type="button">Показать все узлы</button>
+        </div>
+      </div>
+    </section>
+    <noscript><p>Для интерактивного справочника включите JavaScript в браузере.</p></noscript>
+  </main>
+  <footer class="frame footer">
+    <span>Ателье · Справочник портного</span>
+    <div class="footer-actions">
+      <a class="button text-button" href="Atelie.epub" download>Скачать EPUB</a>
+      <button id="about" class="button text-button" type="button">О справочнике и источниках</button>
+    </div>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <button class="icon-button close-dialog" type="button" aria-label="Закрыть" data-icon="close"></button>
+      <div id="dialog-content"></div>
+    </div>
+  </dialog>
+  <div class="visually-hidden" id="announce" role="status" aria-live="polite"></div>
+  <script id="catalog-data" type="application/json">{"sections":[{"id":"seams","title":"Швы и срезы","cardLabel":"Швы и срезы","icon":"seam"},{"id":"pockets","title":"Карманы","cardLabel":"Карман","icon":"pocket"},{"id":"closures","title":"Застёжки","cardLabel":"Застёжка","icon":"zip"},{"id":"neck","title":"Горловины и воротники","cardLabel":"Горловина и воротник","icon":"collar"},{"id":"sleeves","title":"Рукава и манжеты","cardLabel":"Рукав и манжета","icon":"sleeve"},{"id":"waist","title":"Пояса и кулиски","cardLabel":"Пояс и кулиска","icon":"waist"},{"id":"shape","title":"Вытачки и складки","cardLabel":"Вытачка и складка","icon":"dart"},{"id":"hems","title":"Низ и разрезы","cardLabel":"Низ и разрез","icon":"hem"},{"id":"lining","title":"Подкладка и прокладки","cardLabel":"Подкладка и прокладки","icon":"lining"}],"records":[{"id":"plain","title":"Стачной шов вразутюжку","category":"seams","aliases":"прямой соединительный, боковой, разутюживание","description":"Соединяет детали и распределяет толщину припусков по обе стороны от строчки.","supplies":"Две детали кроя, нитки, утюг","caption":"Раскрытые припуски по обе стороны от линии стачивания","steps":["Сложите детали лицом к лицу и совместите срезы и контрольные метки.","Стачайте по линии выкройки, закрепите концы и обметайте каждый припуск отдельно, если ткань осыпается.","Приутюжьте строчку и разутюжьте припуски на подходящей колодке."],"quality":"Шов лежит плоско, лицевая сторона без сборок и отпечатков припусков.","source":"sewing"},{"id":"pressed","title":"Стачной шов взаутюжку","category":"seams","aliases":"заутюживание, боковой шов","description":"Припуски соединительного шва направлены в одну сторону. Удобен для лёгких изделий и швов с отстрочкой.","supplies":"Детали кроя, нитки, оверлок или зигзаг","caption":"Оба припуска заутюжены на одну сторону","steps":["Сложите детали лицевыми сторонами, совместите метки и стачайте.","Обметайте припуски вместе, если срезы осыпаются.","Заутюжьте оба припуска в сторону, указанную в выкройке. При необходимости отстрочите по лицу."],"quality":"Припуски направлены одинаково по всей длине, а переходы через другие швы не утолщены лишними слоями.","source":"purdue"},{"id":"french","title":"Двойной французский шов","category":"seams","aliases":"французский, бельевой, двойной выворотный","description":"Закрывает срезы внутри второго шва. Подходит для тонких прозрачных тканей и относительно прямых участков.","supplies":"Детали кроя, тонкая игла, нитки","caption":"Срезы закрыты внутри вывернутого шва","steps":["Сложите детали изнаночными сторонами и проложите первую строчку внутри заданного припуска.","Подрежьте припуски и приутюжьте. Сложите детали лицом к лицу по первой строчке.","Проложите вторую строчку по линии шва так, чтобы она полностью закрыла подрезанные срезы."],"quality":"С лицевой стороны нет выбившихся нитей, а итоговый шов проходит по линии выкройки.","source":"sewing"},{"id":"felled","title":"Запошивочный шов","category":"seams","aliases":"джинсовый, плоский бельевой, рубашечный","description":"Закрывает оба среза и фиксирует припуски второй строчкой. Применяется на рубашках, джинсах и рабочей одежде.","supplies":"Детали с достаточными припусками, нитки, утюг","caption":"Широкий припуск оборачивает узкий, по краю проходит вторая строчка","steps":["Стачайте детали и подрежьте один припуск, оставив другой широким.","Оберните узкий припуск широким так, чтобы подогнутый край накрыл срезы. Приутюжьте.","Настрочите подогнутый край, контролируя постоянную ширину шва."],"quality":"Срезов не видно, две линии ровные и параллельные, ткань между ними не стянута.","source":"sewing"},{"id":"lapped","title":"Настрочной шов","category":"seams","aliases":"настрачивание, рельеф, кокетка, отстрочка","description":"Закрепляет припуск соединительного шва с лицевой стороны. Часто используется на кокетках и рельефах.","supplies":"Детали кроя, нитки для стачивания и отстрочки","caption":"Отделочная строчка проходит рядом со швом поверх припусков","steps":["Стачайте детали и при необходимости обработайте срезы.","Заутюжьте припуски в сторону будущей отделочной строчки.","Настрочите с лицевой стороны, выдерживая заданное расстояние от шва."],"quality":"Отстрочка удерживает припуски, идёт без пропусков и сохраняет одинаковый отступ.","source":"sewing"},{"id":"overlock","title":"Обмётывание среза","category":"seams","aliases":"оверлок, оверлочная строчка, зигзаг, осыпание","description":"Предотвращает осыпание открытого среза. Для соединительных швов из трикотажа выбирают подходящую эластичную строчку.","supplies":"Оверлок или машина с подходящей строчкой, образец ткани","caption":"Петли охватывают край ткани","steps":["Проверьте натяжение и ширину на образце из той же ткани.","Ведите срез равномерно, снимая ножом только необходимую кромку. При обмётывании зигзагом следите за охватом края.","Закрепите цепочку оверлока способом, подходящим для открытого конца шва."],"quality":"Петли лежат на краю, срез не выглядывает из-под них, ткань не волнится.","source":"purdue"},{"id":"hongkong","title":"Окантовка припуска по Гонконгу","category":"seams","aliases":"гонконгский, бейка, открытые припуски","description":"Закрывает открытый срез каждого припуска лёгкой косой полосой. Подходит для изнанки жакета без подкладки.","supplies":"Косая бейка из тонкой ткани, утюг","caption":"Бейка огибает край отдельного припуска","steps":["Разутюжьте стачной шов. Притачайте косую полосу к лицу одного припуска.","Оберните ею срез. Настрочите в шов притачивания, захватив бейку снизу.","Подрежьте лишний край полосы с изнанки и повторите на втором припуске."],"quality":"Окантовка не стягивает припуск и не пришита к видимой части изделия.","source":"sewing"},{"id":"stabilize","title":"Стабилизирующая строчка","category":"seams","aliases":"строчка от растяжения, горловина по косой, staystitch","description":"Удерживает форму горловины, проймы и других коротких косых срезов до сборки.","supplies":"Деталь кроя, обычная прямая строчка","caption":"Строчка внутри припуска вдоль криволинейного среза","steps":["Проложите строчку вскоре после раскроя, пока срез не успел растянуться.","Шейте внутри припуска рядом с будущим швом. У симметричного выреза обработайте стороны в одинаковом направлении.","При последующем соединении деталей оставьте укрепляющую строчку внутри припуска."],"quality":"Срез соответствует лекалу, укрепляющая строчка скрыта в готовом изделии.","source":"stay"},{"id":"patch","title":"Накладной карман","category":"pockets","aliases":"накладной с подгибкой, карман на рубашку, внешний","description":"Нашивается на лицевую сторону детали. Подходит для рубашек, фартуков, жакетов и джинсов.","supplies":"Деталь кармана, шаблон для заутюживания, нитки","caption":"Вид спереди: открытый верх и строчка по бокам и низу","steps":["Обработайте верхний край кармана подгибкой, обтачкой или подкладкой по выкройке.","Заутюжьте боковые и нижний припуски по шаблону и приметайте карман по разметке.","Настрочите по бокам и низу, закрепите верхние углы и оставьте вход открытым."],"quality":"Вход ровный, углы укреплены, парные карманы совпадают по высоте и форме.","source":"patch"},{"id":"double-welt","title":"Прорезной карман в рамку","category":"pockets","aliases":"две обтачки, две губки, прорезной, рамка","description":"Две узкие обтачки закрывают края прорези и образуют аккуратную рамку.","supplies":"Две обтачки, детали мешковины, прокладка","caption":"Две обтачки сходятся в середине входа; по краям показаны углы прорези","steps":["Укрепите участок с изнанки. Разметьте вход и притачайте обтачки параллельно, с одинаковыми концами строчек.","Разрежьте между строчками, у концов надсеките ткань к углам, сохраняя стежки. Выверните обтачки и выправьте рамку.","Закрепите треугольники концов на обтачках, притачайте детали мешковины и стачайте её края."],"quality":"Ширина обеих обтачек одинакова, углы прямые, мешковина свободна.","source":"welt"},{"id":"inseam","title":"Карман в боковом шве","category":"pockets","aliases":"карман в шве, мешковина, скрытый карман","description":"Вход скрыт между деталями бокового шва. Подходит для юбок, платьев и брюк.","supplies":"Две детали мешковины на карман, основная ткань, нитки","caption":"Линия входа в боковом шве и мешковина с изнанки","steps":["Разметьте вход на передней и задней деталях. Притачайте по одной детали мешковины к каждому срезу.","Отверните мешковину к припуску. На стороне переда при возможности настрочите припуск на мешковину.","Стачайте боковой шов выше и ниже входа, замкните мешковину по контуру и укрепите концы входа."],"quality":"Вход не зевает, мешковина не видна с лица и свободно вмещает руку.","source":"purdue"},{"id":"slant","title":"Карман с отрезным бочком","category":"pockets","aliases":"косой карман, боковой карман брюк, подзор, скошенный вход","description":"Формирует наклонный вход на передней половинке брюк или юбки. Бочок восстанавливает внешний контур детали.","supplies":"Передняя деталь, мешковина, бочок или подзор","caption":"Наклонный вход, бочок и контур мешковины","steps":["Укрепите вход при необходимости и обтачайте его деталью мешковины. Отверните внутрь и приутюжьте.","Подложите бочок, совместив линии талии и бока, и стачайте детали мешковины.","Закрепите карман в пределах припусков талии и бокового шва до дальнейшей сборки."],"quality":"Вход прилегает к телу, парные карманы симметричны, мешковина лежит плоско.","source":"krsu"},{"id":"single-welt","title":"Прорезной карман с листочкой","category":"pockets","aliases":"листочка, одна обтачка, нагрудный карман","description":"У входа видна одна сложенная полоска. Нагрудный карман пиджака часто выполняют этим способом.","supplies":"Листочка, мешковина, подзор при необходимости, прокладка","caption":"Одинарная листочка закрывает прорезь по ширине","steps":["Продублируйте участок и листочку при необходимости. Приутюжьте листочку по сгибу и разметьте вход.","Притачайте листочку и вторую сторону входа по линиям выкройки, разрежьте между строчками, надсеките концы к углам.","Выверните детали, выправьте листочку, закрепите концы и замкните мешковину."],"quality":"Листочка имеет постоянную ширину, углы без затяжек, мешковина скрыта.","source":"welt"},{"id":"flap-pocket","title":"Прорезной карман с клапаном","category":"pockets","aliases":"прорезной клапан, карман пиджака, обтачка","description":"Клапан прикрывает вход прорезного кармана и сохраняет форму после ВТО.","supplies":"Верх и подкладка клапана, обтачки, мешковина","caption":"Клапан лежит поверх прямоугольной прорези","steps":["Обтачайте клапан по боковым и нижнему срезам, подрежьте припуски, выверните и приутюжьте.","Обработайте прорезь обтачками, закрепите углы. Введите открытый срез клапана в верхний шов рамки по выкройке.","Закрепите клапан с изнанки, притачайте мешковину и проверьте свободный вход."],"quality":"Клапан ровно закрывает прорезь, оба конца закреплены, нижняя обтачка не выступает неравномерно.","source":"krsu"},{"id":"zip-pocket","title":"Прорезной карман на молнии","category":"pockets","aliases":"карман куртки, молния в рамке","description":"Тесьма молнии закреплена внутри обтачанного окна. Подходит для верхней и спортивной одежды.","supplies":"Молния, обтачка, прокладка, детали мешковины","caption":"Молния закреплена в окне кармана с отделочной строчкой","steps":["Укрепите место входа. Притачайте обтачку прямоугольником, разрежьте вход и надсеките в углы.","Выверните обтачку, выправьте края. Подложите молнию и притачайте её по рамке.","Притачайте мешковину к припускам узла или тесьме по выкройке и замкните мешковину."],"quality":"Бегунок ходит свободно, ткань не попадает в зубцы, углы без складок.","source":"exposed"},{"id":"cargo","title":"Объёмный карман с клапаном","category":"pockets","aliases":"карго, портфель, складка, боковая вставка","description":"Объём образуется боковой вставкой. Клапан закрывает широкий вход в карман.","supplies":"Деталь кармана, боковая полоса, клапан, прокладка","caption":"Боковая вставка увеличивает глубину накладного кармана","steps":["Обработайте верх кармана и отдельно изготовьте клапан.","Стачайте боковую полосу с карманом по бокам и низу, надсекая припуск на поворотах при необходимости.","Подогните свободный срез полосы и настрочите по разметке. Притачайте клапан выше входа."],"quality":"Карман раскрывается на глубину вставки, клапан перекрывает вход, складания не перекашивают узел.","source":"krsu"},{"id":"invisible","title":"Потайная молния","category":"closures","aliases":"скрытая молния, потайная застежка, молния юбки и платья","description":"Спираль прячется в шве, с лица обычно виден только бегунок.","supplies":"Потайная молния, лапка с желобками, при необходимости кромка","caption":"Тесьма и спираль на изнанке; строчка проходит рядом со спиралью","steps":["Разметьте верх молнии и поперечные швы. Раскройте молнию и совместите спираль первой стороны с линией будущего шва.","Притачайте обе тесьмы лапкой для потайной молнии, не захватывая спираль. Сверьте совпадение поперечных швов.","Закройте молнию. Обычной односторонней лапкой стачайте шов ниже, начиная почти у конца строчки притачивания."],"quality":"С лица спираль скрыта, переход в обычный шов гладкий и бегунок не заедает.","source":"purdue"},{"id":"center-zip","title":"Молния с симметричной притачкой","category":"closures","aliases":"обычная молния, центральная молния, встык","description":"Два сгиба одинаково прикрывают звенья. Отделочные строчки видны по сторонам шва.","supplies":"Неразъёмная молния, односторонняя лапка, намётка","caption":"Две параллельные строчки симметричны относительно молнии","steps":["Стачайте шов до разметки застёжки, выше сметайте и разутюжьте припуски.","Разместите закрытую молнию под швом по центру и приметайте к припускам.","Проложите отделочную строчку по обеим сторонам с нижним переходом, избегая ограничителя. Удалите намётку."],"quality":"Молния стоит по центру, отстрочка симметрична и ткань не мешает застёгиванию.","source":"center"},{"id":"separating","title":"Разъёмная молния куртки","category":"closures","aliases":"тракторная, курточная, разъемная, борт","description":"Позволяет полностью разделить полочки. Важно точно совместить низ, карманы и поперечные швы.","supplies":"Разъёмная молния, односторонняя лапка, детали бортов","caption":"Молния расходится снизу; поперечные метки на полочках совпадают","steps":["На застёгнутой молнии перенесите контрольные метки с бортов на обе тесьмы.","Рассоедините молнию и притачайте тесьмы к полочкам, выдерживая одинаковый отступ от звеньев.","Проверьте совпадение меток и закройте тесьмы подбортами или внутренними планками по модели."],"quality":"Низ ровный, разъёмный узел доступен, бегунок свободно проходит по всей длине.","source":"exposed"},{"id":"fly","title":"Гульфик с молнией","category":"closures","aliases":"откосок, джинсовая застежка, застежка брюк","description":"Асимметричная брючная застёжка. Гульфик закрывает звенья с лица, откосок защищает тело с изнанки.","supplies":"Молния, гульфик, откосок, передние детали брюк","caption":"Криволинейная отстрочка гульфика и расположение молнии под перекрытием","steps":["Подготовьте гульфик и откосок. Стачайте средний шов переда до метки застёжки.","Притачайте одну тесьму к нижней стороне застёжки с откоском, вторую к гульфику под перекрывающей стороной.","Застегните молнию и проверьте совмещение линии середины. Отстрочите гульфик по разметке и закрепите низ."],"quality":"Молния скрыта, верхние срезы совпадают, откосок закрывает тесьму с изнанки.","source":"fly"},{"id":"front-band","title":"Цельнокроеная планка","category":"closures","aliases":"рубашечная планка, борт, подгибка застежки","description":"Припуск полочки образует планку и закрывает срез под застёжкой.","supplies":"Полочка с цельнокроеной планкой, прокладка, пуговицы","caption":"Сгибы цельнокроеной планки и линия центра застёжки","steps":["Перенесите линии сгибов и середины переда. При необходимости укрепите планку прокладкой.","Заутюжьте открытый край внутрь и сформируйте планку по разметке.","Настрочите край, обработайте концы при сборке и разметьте петли вместе с пуговицами."],"quality":"Планка постоянной ширины, рисунок и уровни поперечных швов совпадают при застёгивании.","source":"krsu"},{"id":"polo","title":"Втачные планки поло","category":"closures","aliases":"застежка поло, разрез горловины, две притачные планки","description":"Две планки обрабатывают короткую застёжку, которая заканчивается внутри детали переда.","supplies":"Две планки, прокладка, пуговицы или кнопки","caption":"Планки перекрывают друг друга и закреплены поперёк внизу","steps":["Укрепите место разреза и планки. Притачайте планки по сторонам разметки до одной поперечной линии.","Разрежьте между строчками и надсеките нижние углы. Отверните планки, закройте открытые срезы.","Наложите планки по модели и закрепите нижний треугольник и концы. Обработайте горловину и застёжку."],"quality":"Линия перекрытия совпадает с серединой переда, у нижних углов нет надрывов и заломов.","source":"krsu"},{"id":"buttonhole","title":"Обмётанная петля и пуговица","category":"closures","aliases":"машинная петля, прорезная петля, пуговица, ножка","description":"Строчка укрепляет края прорези, а пуговица фиксируется на противоположной стороне застёжки.","supplies":"Пуговицы, прокладка, лапка для петель, нож для прорезания","caption":"Обмётанная прорезь с закрепками и пуговица","steps":["На образце из такого же пакета ткани подберите длину петли по диаметру и толщине пуговицы.","Разметьте и обметайте петли. Прорежьте между рядами, защитив концевые закрепки.","Наложите борта, отметьте положение пуговиц через петли. Пришейте пуговицы с ножкой, если её требует толщина борта."],"quality":"Пуговица проходит с небольшим усилием, петля не осыпается, борта совпадают.","source":"purdue"},{"id":"bound-hole","title":"Обтачная петля","category":"closures","aliases":"петля в рамку, пиджачная петля, пальто","description":"Петля состоит из двух тканевых губок. Применяется на плотном борте жакета или пальто.","supplies":"Ткань для обтачки, прокладка, подборт","caption":"Две тканевые губки закрывают края маленькой прорези","steps":["Укрепите место петли. Наложите обтачку и проложите два коротких параллельных шва по разметке.","Разрежьте между швами и надсеките концы к углам. Выверните обтачку и сформируйте две одинаковые губки.","Закрепите углы. После сборки борта выполните совпадающее отверстие в подборте и подшейте его края вручную."],"quality":"Губки сходятся по центру, углы не осыпаются, отверстие подборта не смещено.","source":"krsu"},{"id":"neck-facing","title":"Горловина с подкройной обтачкой","category":"neck","aliases":"подкройная, круглая горловина, вырез, обтачной шов","description":"Повторяет контур выреза и закрывает его с изнанки, оставляя чистый край с лица.","supplies":"Подкройная обтачка, прокладка по модели","caption":"Обтачка повторяет контур горловины; строчка лежит на её стороне","steps":["Стачайте плечевые швы обтачки, обработайте внешний край, при необходимости продублируйте детали.","Сложите горловину и обтачку лицом к лицу, притачайте. Подрежьте припуски и надсеките вогнутые участки.","Настрочите припуск на обтачку близко к шву, отверните обтачку внутрь, приутюжьте и закрепите у плечевых швов."],"quality":"Обтачка не выворачивается наружу, горловина гладкая и сохраняет форму лекала.","source":"stitch"},{"id":"bound-neck","title":"Горловина с косой бейкой","category":"neck","aliases":"окантовка горловины, косая полоска, бейка на пройму","description":"Косая полоса огибает криволинейный срез и образует узкую окантовку.","supplies":"Косая бейка, утюг, нитки","caption":"Бейка огибает край горловины по всей дуге","steps":["Придайте бейке форму дуги утюгом. Притачайте её лицом к лицу со срезом, аккуратно соединяя концы.","Подрежьте припуск до ширины, соответствующей окантовке. Оберните срез бейкой и подверните свободный край.","Настрочите бейку с лица в шов или по краю, проверяя, что изнаночный сгиб захвачен."],"quality":"Ширина окантовки постоянна, горловина не стянута, нижний край бейки закреплён.","source":"sewing"},{"id":"shirt-collar","title":"Рубашечный воротник на отрезной стойке","category":"neck","aliases":"стойка, отложной воротник, сорочечный, воротничок","description":"Отложной верх соединён с двумя деталями стойки, которая обхватывает горловину.","supplies":"Верхний и нижний воротник, наружная и внутренняя стойка, прокладка","caption":"Две детали воротника и стойка, повторяющая линию горловины","steps":["Продублируйте нужные детали. Обтачайте отлёт и концы воротника, подрежьте углы, выверните и приутюжьте.","Вложите открытый срез воротника между стойками, совместите метки и обтачайте верх и концы стойки.","Притачайте наружную стойку к горловине. Подогните внутреннюю стойку и закрепите её в шов или отстрочкой."],"quality":"Концы воротника симметричны, стойка совпадает с центром застёжки, внутренний срез закрыт.","source":"sewing"},{"id":"flat-collar","title":"Плосколежащий воротник","category":"neck","aliases":"питер пэн, круглый, отложной без стойки","description":"Лежит на плечах и соединяется с горловиной без отдельной стойки.","supplies":"Верх и низ воротника, обтачка горловины, прокладка по модели","caption":"Половины воротника лежат плоско вокруг круглого выреза","steps":["Сложите детали воротника лицевыми сторонами, обтачайте отлёт. Срежьте лишнюю толщину, выверните и приутюжьте.","Приметайте воротник к горловине, совместив плечевые и средние метки.","Закройте шов втачивания обтачкой или бейкой по выкройке и закрепите изнутри."],"quality":"Воротник лежит плоско, между его концами соблюдён зазор или стык, заданный моделью.","source":"purdue"},{"id":"stand-collar","title":"Воротник-стойка","category":"neck","aliases":"стойка без отлета, мандарин, высокая горловина","description":"Вертикальная полоса оформляет горловину. Верхний край может смыкаться или расходиться у застёжки.","supplies":"Две детали стойки, прокладка, при необходимости застёжка","caption":"Верх и концы стойки обтачаны, нижняя дуга соединена с горловиной","steps":["Укрепите одну деталь, обтачайте обе стойки по концам и верхнему краю.","Подрежьте припуски, выверните. Наружную стойку притачайте к горловине, совмещая метки.","Подогните нижний срез внутренней стойки, закройте шов притачивания и закрепите."],"quality":"Стойка держит форму, комфортно охватывает шею и совпадает с краями застёжки.","source":"krsu"},{"id":"lapel","title":"Английский воротник с лацканами","category":"neck","aliases":"пиджачный воротник, отложной, уступ, раскеп, подборт","description":"Выступ лацкана и конец воротника образуют характерный угол. Качество зависит от точного совпадения раскепов.","supplies":"Полочки, подборта, верхний и нижний воротник, прокладки","caption":"Лацкан и воротник образуют угол раскепа; показана линия перегиба","steps":["Продублируйте детали по технологии ткани. Разметьте точки раскепа и линию перегиба лацкана.","Втачайте нижний воротник в горловину изделия. Верхний соедините с подбортами и обтачкой спинки по конструкции.","Соедините верхний и нижний воротники по отлёту и обтачайте лацканы. Подрежьте припуски и сформируйте перекат."],"quality":"Углы раскепов симметричны, лацканы перегибаются без натяжения, швы скрыты перекатом.","source":"krsu"},{"id":"knit-neck","title":"Трикотажная бейка горловины","category":"neck","aliases":"рибана, кашкорсе, футболка, горловина трикотажа","description":"Эластичное кольцо удерживает горловину футболки или свитшота и растягивается при надевании.","supplies":"Эластичная полоса, игла для трикотажа, оверлок или эластичная строчка","caption":"Сложенная вдвое бейка равномерно соединена с вырезом","steps":["Подберите длину полосы пробой на ткани и по растяжимости, затем замкните её в кольцо и сложите вдоль.","Разметьте контрольные точки. Совместите с горловиной, равномерно распределяя натяжение бейки.","Притачайте эластичной строчкой, приутюжьте припуски вниз. При необходимости закрепите их эластичной отстрочкой."],"quality":"Вырез лежит плоско и проходит через голову, шов выдерживает растяжение без треска стежков.","source":"purdue"},{"id":"set-sleeve","title":"Втачной рукав с посадкой","category":"sleeves","aliases":"втачивание в пройму, окат, посадка, рукав блузки","description":"Формирует плечо. Посадка по окату распределена плавно между контрольными метками.","supplies":"Рукав и собранная пройма, нитки для посадки, портновская колодка","caption":"Окат рукава и участок распределения посадки между метками","steps":["Стачайте шов рукава. Проложите длинные вспомогательные строчки на участке посадки по выкройке.","Вложите рукав в пройму лицом к лицу, совместите контрольные знаки и распределите посадку без складок.","Втачайте, проверьте посадку с лица, затем обработайте припуски и приутюжьте на колодке."],"quality":"Окат гладкий, рукав направлен по модели и не образует косых заломов на примерке.","source":"purdue"},{"id":"flat-sleeve","title":"Втачивание рукава в открытую пройму","category":"sleeves","aliases":"плоский способ, рукав футболки, спущенное плечо","description":"Рукав притачивается до стачивания боковых швов. Удобно для футболок и низкого оката без большой посадки.","supplies":"Полочка, спинка, рукав, эластичный шов для трикотажа","caption":"Рукав соединён с раскрытой проймой до закрытия бокового шва","steps":["Стачайте плечевые швы и разложите изделие с открытой проймой.","Совместите середину оката и метки переда и спинки, притачайте рукав.","Сложите изделие лицом внутрь. Стачайте бок и нижний шов рукава одной линией, совместив подмышечные швы."],"quality":"Строчка не перекручивает рукав, поперечные швы совпадают в подмышечной точке.","source":"purdue"},{"id":"raglan","title":"Рукав реглан","category":"sleeves","aliases":"реглан, диагональный шов, рукав от горловины","description":"Окат начинается у горловины, швы идут к подмышечной точке. Часто применяется в спортивной и верхней одежде.","supplies":"Перед и спинка, рукава реглан с контрольными метками","caption":"Диагональные линии реглана идут от горловины к проймам","steps":["Определите передние и задние срезы рукава по меткам. Притачайте рукав к переду и спинке.","Обработайте и заутюжьте припуски по ткани и конструкции. При необходимости отстрочите швы реглана.","Стачайте боковые и нижние швы рукавов и обработайте горловину."],"quality":"Регланные швы симметричны, нижние точки совпадают, горловина не деформирована.","source":"purdue"},{"id":"tower","title":"Рубашечная планка разреза рукава","category":"sleeves","aliases":"башенка, шлица рубашки, фигурная планка рукава","description":"Узкая и широкая части планки закрывают края разреза перед притачиванием манжеты.","supplies":"Рукав, детали планки по выкройке, утюг","caption":"Верхняя фигурная планка перекрывает узкую половину разреза","steps":["Разметьте разрез на двух рукавах зеркально. Притачайте планку по разметке.","Разрежьте рукав до конца строчек с надсечками к углам. Оберните срезы, подогните края планок.","Настрочите узкую часть, затем широкую. Закрепите верх разреза, оставив нижний срез открытым под манжету."],"quality":"Башенки направлены зеркально, углы без надрывов, при расстёгнутой манжете разрез открывается.","source":"krsu"},{"id":"cuff","title":"Притачная манжета на пуговице","category":"sleeves","aliases":"рубашечная манжета, манжет, низ рукава","description":"Собирает низ рукава у запястья. Соединительный шов скрыт между двумя слоями манжеты.","supplies":"Детали манжеты, прокладка, пуговицы","caption":"Слои манжеты закрывают шов притачивания, показана петля","steps":["Обработайте разрез рукава и заложите складки до длины притачивания. Продублируйте наружную манжету.","Обтачайте боковые стороны и внешний край, подрежьте углы и выверните.","Притачайте наружную деталь к низу рукава, закройте шов внутренней, отстрочите и выполните застёжку."],"quality":"Длина манжеты комфортна, парные манжеты симметричны, внутренняя деталь полностью прихвачена.","source":"purdue"},{"id":"knit-cuff","title":"Трикотажная манжета","category":"sleeves","aliases":"кашкорсе, рибана, манжета свитшота, резинка рукава","description":"Эластичное кольцо удерживает низ рукава без дополнительной застёжки.","supplies":"Эластичная манжета, трикотажная игла, эластичная строчка","caption":"Кольцевая манжета сложена вдвое и притачана к низу","steps":["Проверьте растяжимость и ширину детали. Замкните полосу в кольцо, сложите вдоль изнанкой внутрь.","Совместите швы и контрольные метки. Распределите низ рукава по длине манжеты.","Притачайте эластичной строчкой, растягивая манжету до длины рукава. Приутюжьте без вытягивания."],"quality":"Манжета проходит через кисть, возвращается к исходной форме и не перекручивается.","source":"purdue"},{"id":"jacket-sleeve","title":"Шлица рукава жакета","category":"sleeves","aliases":"локтевая шлица, пиджачный рукав, пуговицы рукава","description":"Перекрывающиеся припуски локтевого шва формируют шлицу. В декоративном варианте края могут быть закреплены.","supplies":"Двухшовный рукав с припусками шлицы, прокладка, пуговицы","caption":"Низ рукава с перекрытием шлицы и пуговицами","steps":["Укрепите припуски шлицы и подгибки. Стачайте локтевой шов до верхней метки.","Сформируйте верхнюю и нижнюю стороны шлицы. Обработайте нижние углы и закрепите подгибку.","Установите пуговицы и петли по модели. В изделии с подкладкой присоедините её, оставив свободу движения."],"quality":"Края не расходятся, линии низа совпадают, при рабочей застёжке шлица полностью раскрывается.","source":"krsu"},{"id":"straight-band","title":"Притачной пояс юбки или брюк","category":"waist","aliases":"прямой пояс, пояс юбки, крючок, застежка пояса","description":"Пояс фиксирует верхний срез поясного изделия и закрывает припуски соединения.","supplies":"Пояс, прокладка, крючок или пуговица","caption":"Двойной пояс охватывает верхний срез, конец образует выступ застёжки","steps":["Уточните длину верхнего среза. Укрепите пояс и разметьте места соединения.","Притачайте внешнюю сторону пояса к изделию. Обтачайте короткие концы, подрежьте углы и выверните.","Подогните внутренний край и закрепите его строчкой в шов. Установите застёжку."],"quality":"Уровни пояса совпадают при застёгивании, припуски закрыты, пояс не перетянут.","source":"krsu"},{"id":"shaped-band","title":"Фигурный подкройной пояс","category":"waist","aliases":"анатомический пояс, обтачной пояс, кокетка на талии","description":"Дуга пояса повторяет изгиб талии. Внешняя и внутренняя стороны выкраиваются отдельно.","supplies":"Наружный и внутренний пояс, прокладка по модели","caption":"Фигурный пояс с двумя криволинейными срезами","steps":["Стачайте части наружного и внутреннего пояса, совместите боковые и центральные метки.","Притачайте наружный пояс к изделию. Соедините внутренний с наружным по верхнему краю и концам.","Подрежьте припуски и выверните. Закройте шов притачивания внутренним краем и приутюжьте на колодке."],"quality":"Пояс огибает талию, верхний край не отстаёт, боковые швы совпадают.","source":"krsu"},{"id":"elastic-case","title":"Кулиска с резинкой","category":"waist","aliases":"пояс на резинке, резинка в подгибку, эластичный пояс","description":"Канал из припуска или отдельной полосы удерживает резинку. Резинку можно заменить через технологическое отверстие.","supplies":"Эластичная тесьма, булавка или продеватель, нитки","caption":"Резинка лежит в тканевом канале с отверстием для вдевания","steps":["Сформируйте канал чуть шире резинки, чтобы она скользила без перекручивания.","Прострочите канал, оставив отверстие. Проденьте резинку, примерьте длину и соедините концы внахлёст.","Распределите сборку и закройте отверстие. При необходимости закрепите резинку на пересечениях швов."],"quality":"Резинка лежит плоско, её соединение прочное, пояс растягивается до нужной ширины.","source":"purdue"},{"id":"elastic-direct","title":"Открытая притачная резинка","category":"waist","aliases":"эластичная тесьма на талии, резинка на оверлоке","description":"Широкая декоративная резинка образует открытый пояс и соединяется непосредственно с верхним срезом.","supplies":"Широкая резинка, эластичная строчка, нитки","caption":"Открытая резинка пришита к верхнему срезу изделия по нижнему краю","steps":["Определите длину резинки примеркой и замкните её в кольцо. Разметьте контрольные точки на ней и на изделии.","Совместите метки. Распределите ткань, равномерно растягивая резинку между метками.","Притачайте эластичной строчкой, обеспечив гладкий стык."],"quality":"Шов выдерживает растяжение, сборка равномерная, стык не натирает.","source":"purdue"},{"id":"loops","title":"Шлёвки для ремня","category":"waist","aliases":"шлевки, держатель ремня, поясные петли","description":"Узкие полоски удерживают съёмный ремень на заданной высоте.","supplies":"Полоса основной ткани, нитки, ремень для проверки","caption":"Шлёвки закреплены сверху и снизу поперёк пояса","steps":["Подогните или обметайте длинные срезы полосы и застрочите. Разрежьте на отрезки с припусками на крепление.","Расположите шлёвки симметрично. Нижние концы включите в шов пояса или закрепите строчкой по модели.","Подогните верхние концы и закрепите поперечной строчкой на нужной высоте."],"quality":"Ремень свободно проходит, закрепки выдерживают натяжение, шлёвки одинаковой ширины.","source":"krsu"},{"id":"drawstring","title":"Кулиска со шнуром","category":"waist","aliases":"завязка, люверс, шнурок, капюшон, пояс","description":"Шнур стягивает край через отверстия, обработанные петлями или люверсами.","supplies":"Полоса для канала, шнур, прокладка под выходы","caption":"Шнур проходит внутри канала и выходит через две укреплённые точки","steps":["Укрепите участки выходов и обработайте петли или установите люверсы на плоской детали.","Сформируйте и прострочите канал так, чтобы шнур свободно проходил внутри.","Проденьте шнур и обработайте концы. Совместите выходы и проверьте стягивание."],"quality":"Канал не перехвачен строчкой, выходы не рвут ткань, шнур скользит.","source":"purdue"},{"id":"dart","title":"Одноконцевая вытачка","category":"shape","aliases":"нагрудная вытачка, вытачка юбки, вершина","description":"Втачивает клин излишка ткани и придаёт детали объём по фигуре.","supplies":"Деталь с разметкой, тонкие нитки, колодка","caption":"Строчка идёт от широкого основания к вершине","steps":["Перенесите линии и вершину на изнанку. Сложите деталь лицом внутрь, совместите стороны вытачки.","Стачайте от широкого конца к вершине, выводя строчку плавно к сгибу. В вершине свяжите концы нитей.","Приутюжьте вытачку и направьте припуск по модели, сохраняя объём колодкой."],"quality":"Вершина не образует пузыря или острого залома, положение соответствует примерке.","source":"purdue"},{"id":"double-dart","title":"Двухконцевая вытачка","category":"shape","aliases":"ромб, талиевая вытачка платья, вытачка на спинке","description":"Убирает излишек на талии, постепенно возвращая объём выше и ниже.","supplies":"Деталь с разметкой, нитки, портновская колодка","caption":"Две линии сходятся на двух концах, ширина максимальна на талии","steps":["Совместите линии вытачки и отметьте наиболее широкую точку.","Проложите строчку от широкой части к одной вершине, затем к другой, закрепив начало на линии предыдущей строчки.","Свяжите нити на концах. Приутюжьте по форме, при необходимости надсеките припуск в самом широком месте, не задевая строчку."],"quality":"Обе вершины плавные, талия не стянута, парные вытачки одинаковы.","source":"purdue"},{"id":"princess","title":"Рельефный шов","category":"shape","aliases":"принцесса, рельеф, бочок, фигурный соединительный","description":"Соединяет выпуклый и вогнутый участки кроя, заменяя часть вытачек на лифе или жакете.","supplies":"Центральная и боковая детали, контрольные метки, колодка","caption":"Фигурный шов проходит через участок наибольшей выпуклости","steps":["Совместите контрольные метки, распределите допустимую посадку и сметайте кривые.","Стачайте, контролируя нижний слой. Надсеките вогнутый припуск, а на выпуклых местах высеките лишнее при необходимости.","Обработайте припуски и приутюжьте на колодке без сплющивания объёма."],"quality":"Шов плавный, без защипов, объём совпадает с формой изделия.","source":"purdue"},{"id":"pleat","title":"Односторонняя складка","category":"shape","aliases":"складка юбки, односторонние складки, плиссе, защип","description":"Излишек ткани закладывается в одном направлении и закрепляется по верхнему срезу или на заданную длину.","supplies":"Деталь с разметкой сгиба и совмещения, утюг","caption":"Сгибы складок направлены в одну сторону и закреплены сверху","steps":["Перенесите линии сгиба и совмещения с выкройки.","Заложите складки в указанную сторону, выровняйте верхний срез и временно закрепите.","Проложите фиксирующую строчку по припуску. Заутюжьте складки по модели и обработайте верх."],"quality":"Ширина и направление повторяются, рисунок согласован, нижний край не перекошен.","source":"purdue"},{"id":"box-pleat","title":"Встречная складка","category":"shape","aliases":"встречные складки, двусторонняя, юбка, спинка","description":"Два сгиба сходятся на лицевой стороне. Внутренний запас придаёт свободу движения.","supplies":"Деталь с центральной линией, метки двух сгибов","caption":"Парные сгибы сходятся к центру на лицевой стороне","steps":["Отметьте центр и линии обоих сгибов. Совместите сгибы по центру симметрично.","Сметайте, закрепите верх или застрочите на длину по модели.","Приутюжьте в пределах, заданных моделью. Проверьте, чтобы внутренние припуски лежали без перекоса."],"quality":"Центр складки совпадает с разметкой, обе стороны равны, низ раскрывается свободно.","source":"purdue"},{"id":"gather","title":"Сборка и притачивание оборки","category":"shape","aliases":"сборки, рюша, волан, присбаривание","description":"Укорачивает длинный срез за счёт равномерных сборок. Применяется на оборках, рукавах и юбках.","supplies":"Деталь для сборки, принимающая деталь, две вспомогательные строчки","caption":"Две вспомогательные строчки равномерно распределяют сборки","steps":["Проложите две длинные параллельные строчки без закрепок на участке сборки.","Потяните нижние нити, пока длина не совпадёт с принимающей деталью. Сверьте контрольные метки.","Распределите сборку, притачайте без защипов и удалите видимую вспомогательную строчку."],"quality":"Сборка равномерна по участкам, соединительный шов не перекошен, лишних нитей с лица нет.","source":"purdue"},{"id":"double-hem","title":"Подгибка с закрытым срезом","category":"hems","aliases":"двойная подгибка, подшивка, машинный низ","description":"Два сгиба полностью прячут срез. Подходит для рубашек, юбок и других деталей из лёгких и средних тканей.","supplies":"Припуск низа, утюг, нитки","caption":"Срез скрыт между двумя сгибами ткани","steps":["Уточните линию низа и подровняйте припуск. На расклешённой детали проверьте, что широкая подгибка не образует избытка.","Заутюжьте срез внутрь, затем подогните по линии готового низа.","Прострочите близко к внутреннему сгибу и приутюжьте."],"quality":"Ширина подгибки постоянна, срез полностью закрыт, низ не перекошен.","source":"purdue"},{"id":"blind-hem","title":"Потайная подшивка низа","category":"hems","aliases":"потайной стежок, ручная подшивка, потайная строчка","description":"Закрепляет подгибку с минимальной видимостью стежков с лица. Подходит для брюк, юбок, пальто.","supplies":"Нитки в тон, ручная игла или лапка для потайной подшивки","caption":"Стежки захватывают по одной-две нити основной ткани","steps":["Уточните длину, обработайте открытый срез и заутюжьте припуск.","Пришейте припуск, захватывая минимальное количество нитей основной ткани. Подберите глубину захвата на образце.","Приутюжьте край через проутюжильник, избегая отпечатка припуска."],"quality":"С лица проколы почти незаметны, край не стянут, припуск не провисает.","source":"purdue"},{"id":"baby-hem","title":"Московский шов","category":"hems","aliases":"узкая подгибка, американка, обработка шифона, baby hem","description":"Формирует очень узкую двойную подгибку на тонкой ткани, например на платке или оборке.","supplies":"Тонкая игла, острые ножницы, нитки, утюг","caption":"Узкий свёрнутый край с двумя близкими строчками","steps":["Подогните узкий припуск и проложите строчку вплотную к сгибу.","Подрежьте излишек рядом со строчкой, не повреждая ткань изделия.","Подогните край ещё раз и прострочите поверх первой строчки или рядом с ней."],"quality":"Край тонкий и ровный, осыпающихся нитей и волнистости нет.","source":"sewing"},{"id":"cover-hem","title":"Подгибка трикотажа распошивальной строчкой","category":"hems","aliases":"распошив, распошивалка, двойная игла, низ футболки","description":"Закрепляет низ трикотажного изделия и сохраняет эластичность вдоль края.","supplies":"Распошивальная машина или подходящая двойная игла, образец трикотажа","caption":"С лица параллельные строчки, с изнанки эластичное переплетение","steps":["Заутюжьте припуск и настройте строчку на образце. При необходимости отрегулируйте дифференциал или давление лапки.","Шейте с лица так, чтобы изнаночное переплетение удерживало припуск. Не растягивайте край во время работы.","Закрепите концы нитей и приутюжьте низ без растяжения."],"quality":"Строчка без пропусков, низ не волнится и выдерживает нужное растяжение.","source":"purdue"},{"id":"slit","title":"Открытый разрез в шве","category":"hems","aliases":"разрез юбки, боковой разрез платья, разрез низа","description":"Открытые края расходятся от точки окончания шва. Разрез обеспечивает свободу шага или движения.","supplies":"Детали с припусками разреза, прокладка по ткани, нитки","caption":"Два подогнутых края расходятся от закреплённой вершины","steps":["Укрепите верх разреза при необходимости и стачайте шов до метки.","Разутюжьте припуски. Обработайте каждый край разреза подгибкой или обтачкой в соответствии с выкройкой.","Соедините обработку разреза с подгибкой низа, укрепите вершину и приутюжьте."],"quality":"Обе стороны одинаковой длины, вершина устойчива к нагрузке, на лице нет перекоса.","source":"krsu"},{"id":"vent","title":"Перекрывающаяся шлица юбки или жакета","category":"hems","aliases":"задняя шлица, шлица юбки, пальто, припуск шлицы","description":"Одна сторона перекрывает другую в покое и раскрывается при движении.","supplies":"Детали с расширенными припусками шлицы, прокладка, подкладка при наличии","caption":"Припуски перекрываются; диагональная строчка фиксирует верх шлицы","steps":["Укрепите припуски шлицы и низ. Стачайте средний шов до контрольной точки.","Сформируйте перекрытие по лекалам и обработайте углы подгибки. При наличии подкладки соедините её со шлицей с запасом.","Закрепите верх с изнанки или видимой строчкой по модели. Проверьте шлицу при движении."],"quality":"Сгиб вертикальный, перекрытие не раскрывается в покое, стороны низа совпадают.","source":"krsu"},{"id":"bagged","title":"Подкладка жакета закрытым способом","category":"lining","aliases":"чистая подкладка, подборт, вывернуть через рукав, bagging","description":"Швы соединения скрыты между верхом и подкладкой. Изделие выворачивается через оставленное отверстие.","supplies":"Собранный верх и подкладка, подборта, свободное отверстие для выворачивания","caption":"Подкладка соединена с подбортами, низом и низом рукавов","steps":["Соберите подкладку, предусмотрев свободу движения и отверстие в доступном шве.","Соедините её с подбортами и горловиной. Притачайте низ изделия и отдельно соедините каждый рукав без перекручивания.","Выверните через отверстие, расправьте швы и складку свободы у низа. Закройте отверстие."],"quality":"Подкладка не тянет борта и низ, рукава совпадают и легко надеваются.","source":"bag"},{"id":"free-lining","title":"Свободная подкладка юбки","category":"lining","aliases":"подкладка по талии, отлетная, подкладка у молнии","description":"Подкладка закрепляется по талии и у застёжки, а её собственный низ остаётся свободным.","supplies":"Подкладка, верх юбки с молнией, нитки","caption":"Линия крепления у талии и свободный низ подкладки выше юбки","steps":["Стачайте детали подкладки, оставив разрез под молнию. Обработайте её низ с учётом длины изделия.","Соедините подкладку с талией и закрепите её края у тесьм молнии, сохраняя зазор для бегунка.","Проверьте свободу при ходьбе. При необходимости закрепите подкладку у швов свободными нитяными перемычками."],"quality":"С лица подкладка не выглядывает, она не мешает молнии и не стягивает юбку.","source":"lining"},{"id":"all-facing","title":"Единая обтачка горловины и пройм","category":"lining","aliases":"цельная обтачка, лиф без рукавов, способ рулона, буррито","description":"Одна деталь чисто оформляет горловину и две проймы платья или топа без рукавов.","supplies":"Перед и спинка, цельная обтачка, прокладка по модели","caption":"Цельная обтачка повторяет горловину и обе проймы лифа","steps":["Стачайте плечевые швы верха и обтачки. Обтачайте горловину, подрежьте и надсеките припуски.","При открытых боковых швах поочерёдно обтачайте проймы методом рулона, убирая лишнюю ткань внутрь свёртка.","Выверните, приутюжьте. Стачайте боковой шов верха и обтачки непрерывной строчкой и закрепите обтачку изнутри."],"quality":"Все три выреза чистые, плечи не перекручены, проймы лежат плоско.","source":"lining"},{"id":"fusible","title":"Дублирование клеевой прокладкой","category":"lining","aliases":"дублерин, флизелин, укрепление детали, ВТО","description":"Стабилизирует нужные участки и подбирается под толщину, пластичность и растяжимость основной ткани.","supplies":"Клеевая прокладка, утюг или пресс, пробный образец","caption":"Слой прокладки лежит клеевой стороной к изнанке ткани","steps":["Проверьте прокладку на обрезке. Подберите режим по инструкции производителя и реакции ткани.","Разместите клеевую сторону на изнанке. Прижимайте утюг последовательно, соблюдая время, температуру и влажность по инструкции.","Дайте детали остыть на плоскости и проверьте сцепление по всей поверхности."],"quality":"Нет пузырей, проступившего клея и изменения цвета, деталь сохраняет нужную пластичность.","source":"krsu"},{"id":"stay-tape","title":"Укрепление кромкой","category":"lining","aliases":"клеевая кромка, долевик, формбанд, лента от растяжения","description":"Предотвращает растяжение входа в карман, борта, плечевого шва или участка горловины.","supplies":"Клеевая или пришивная кромка, утюг или нитки","caption":"Узкая кромка проходит вдоль нагрузки рядом с линией шва","steps":["Выберите кромку под направление нагрузки и форму среза. Проверьте её на образце ткани.","Уложите кромку по выкройке без растяжения основной детали. Приклейте или пришейте согласно её типу.","Проверьте длину укреплённого участка по лекалу перед дальнейшей сборкой."],"quality":"Край сохраняет исходную длину, лента не отпечатывается на лицевой стороне.","source":"stay"},{"id":"shoulder-pad","title":"Плечевая накладка и подокатник","category":"lining","aliases":"подплечник, подокатник, плечо пиджака, окат жакета","description":"Накладка формирует плечо, а подокатник поддерживает мягкую выпуклость оката.","supplies":"Парные подплечники, полосы подокатника, нитки","caption":"Накладка лежит на плече, подокатник поддерживает верх рукава","steps":["На примерке уточните толщину и положение накладок. Совместите их контрольные точки с плечевым швом и проймой.","Закрепите накладку на припусках свободными стежками. Пришейте подокатник к припуску оката со стороны рукава по модели.","Проверьте оба плеча до закрытия подкладкой, включая движение руки."],"quality":"Плечи симметричны, переход к рукаву плавный, крепления не видны с лица и не стягивают изделие.","source":"krsu"}],"sources":{"krsu":{"label":"КРСУ · Технология швейных изделий","url":"https://www.krsu.kg/upload/iblock/d95/trfc7c1vl8nscaq9xaawcxm6ygojypsy/RPD_39_54.03.03DKIM2023_04.11.24.pdf#page=15"},"purdue":{"label":"Purdue Extension · Программа по технологии шитья (EN)","url":"https://www.extension.purdue.edu/extmedia/4H/4-H-929-W.pdf#page=6"},"sewing":{"label":"Sewing & Craft Alliance · Сборник учебных материалов (EN)","url":"https://sewing.org/html/guidelines.html"},"stay":{"label":"Sewing & Craft Alliance · Стабилизирующая строчка (EN)","url":"https://www.sewing.org/files/guidelines/11_135_staystitching.pdf"},"patch":{"label":"Sewing & Craft Alliance · Накладные карманы (EN)","url":"https://www.sewing.org/html/face_patch_pockets.html"},"welt":{"label":"Closet Core Patterns · Обработка прорезного кармана (EN)","url":"https://blog.closetcorepatterns.com/how-to-sew-a-welt-pocket/"},"center":{"label":"Sewing & Craft Alliance · Симметричная притачка молнии (EN)","url":"https://www.sewing.org/files/guidelines/12_155_centered_zipper.pdf"},"exposed":{"label":"Sewing & Craft Alliance · Открытая молния (EN)","url":"https://www.sewing.org/files/guidelines/12_252_exposed_zippers.pdf"},"fly":{"label":"Sewing & Craft Alliance · Молния в гульфике (EN)","url":"https://www.sewing.org/html/flyfrontzipper.html"},"stitch":{"label":"Sewing & Craft Alliance · Машинные строчки (EN)","url":"https://www.sewing.org/html/machstitch.html"},"bag":{"label":"Closet Core Patterns · Подкладка куртки (EN)","url":"https://blog.closetcorepatterns.com/bagging-jacket-lining-lined-version-kelly-anorak-sewalong/"},"lining":{"label":"Sewing & Craft Alliance · Обработка подкладки (EN)","url":"https://www.sewing.org/html/lining1.html"}},"bibliography":[{"label":"КРСУ · Технология швейных изделий","url":"https://www.krsu.kg/upload/iblock/d95/trfc7c1vl8nscaq9xaawcxm6ygojypsy/RPD_39_54.03.03DKIM2023_04.11.24.pdf#page=15"},{"label":"Purdue Extension · Программа по технологии шитья (EN)","url":"https://www.extension.purdue.edu/extmedia/4H/4-H-929-W.pdf#page=6"},{"label":"Sewing & Craft Alliance · Сборник учебных материалов (EN)","url":"https://sewing.org/html/guidelines.html"},{"label":"Closet Core Patterns · Обработка прорезного кармана (EN)","url":"https://blog.closetcorepatterns.com/how-to-sew-a-welt-pocket/"},{"label":"Closet Core Patterns · Подкладка куртки (EN)","url":"https://blog.closetcorepatterns.com/bagging-jacket-lining-lined-version-kelly-anorak-sewalong/"}]}</script>
+  <script>(() => {
+// Each recipe draws the parts in back-to-front order on the same pattern-paper grid.
+const panel = "M 61 39 L 254 39 L 265 142 L 55 142 Z";
+const wide = "M 53 53 H 267 V 128 H 53 Z";
+const neck = "M 63 63 L 113 37 Q 160 121 207 37 L 257 63 L 277 145 H 43 Z";
+const sleeve = "M 116 38 Q 160 5 205 38 L 230 130 Q 158 155 89 130 Z";
+const top = "M 115 34 L 135 28 Q 160 62 185 28 L 205 34 Q 204 76 235 85 L 225 145 H 95 L 85 85 Q 116 76 115 34 Z";
+const skirt = "M 100 35 H 220 L 257 139 H 63 Z";
+const zipper = "M 160 45 V 128 M 155 48 H 165 M 155 54 H 165 M 155 60 H 165 M 155 66 H 165 M 155 72 H 165 M 155 78 H 165 M 155 84 H 165 M 155 90 H 165 M 155 96 H 165 M 155 102 H 165 M 155 108 H 165 M 155 114 H 165 M 155 120 H 165 M 155 126 H 165";
+const pull = "M 156 59 H 164 L 166 75 Q 160 82 154 75 Z";
+const recipes = {
+  plain: [
+    ["cloth", "M 54 45 H 160 V 134 H 54 Z M 160 45 H 266 V 134 H 160 Z"],
+    ["light", "M 134 45 H 186 V 134 H 134 Z"], ["dark", "M 160 43 V 136"], ["stitch", "M 164 46 V 133"],
+  ],
+  pressed: [
+    ["cloth", wide], ["shade", "M 150 53 H 188 V 128 H 150 Z"],
+    ["line", "M 181 54 V 127"], ["dark", "M 150 52 V 130"], ["stitch", "M 154 54 V 125"],
+  ],
+  french: [
+    ["cloth", "M 51 77 H 269 V 129 H 51 Z"], ["light", "M 134 77 V 58 Q 134 44 148 44 H 172 Q 186 44 186 58 V 77 Z"],
+    ["line", "M 144 73 V 60 Q 144 54 150 54 H 170 Q 176 54 176 60 V 73"],
+    ["stitch", "M 135 78 H 185"], ["dark", "M 147 67 H 159 M 161 62 H 172"],
+  ],
+  felled: [
+    ["cloth", wide], ["shade", "M 141 53 H 187 V 128 H 141 Z"],
+    ["dark", "M 141 54 V 127 M 187 53 V 128"], ["stitch", "M 147 54 V 127 M 180 54 V 127"],
+  ],
+  lapped: [
+    ["cloth", panel], ["light", "M 61 39 H 190 Q 157 83 178 142 H 55 Z"],
+    ["dark", "M 190 39 Q 157 83 178 142"], ["stitch", "M 200 39 Q 167 84 189 142"],
+  ],
+  overlock: [
+    ["cloth", "M 55 50 H 249 V 119 H 55 Z"], ["dark", "M 55 119 H 249"],
+    ["line", "M 56 106 H 248"], ["stitch", "M 57 107 H 247"],
+    ["overcast", "M 58 110 H 246"],
+  ],
+  hongkong: [
+    ["cloth", "M 56 52 H 249 V 123 H 56 Z"], ["shade", "M 57 110 H 250 Q 262 119 250 128 H 57 Z"],
+    ["line", "M 60 124 H 246"], ["stitch", "M 58 110 H 249"],
+  ],
+  stabilize: [
+    ["cloth", neck], ["stitch", "M 116 48 Q 160 126 204 48"], ["dark", "M 155 87 H 165"],
+  ],
+  patch: [
+    ["cloth", "M 78 21 H 242 L 256 149 H 63 Z"], ["shade", "M 107 49 H 219 V 107 Q 215 127 164 138 Q 113 128 107 107 Z"],
+    ["light", "M 107 49 H 219 V 64 H 107 Z"],
+    ["stitch", "M 114 66 V 105 Q 120 121 164 131 Q 207 120 212 105 V 66 M 113 62 H 212"],
+    ["dark", "M 108 68 H 119 M 206 68 H 217"],
+  ],
+  "double-welt": [
+    ["cloth", panel], ["shade", "M 82 70 H 238 V 98 H 82 Z"], ["light", "M 84 71 H 236 V 84 H 84 Z"],
+    ["dark", "M 83 84 H 238 M 83 71 L 95 84 L 83 97 M 237 71 L 225 84 L 237 97"],
+    ["stitch", "M 83 66 H 237 M 83 102 H 237"],
+  ],
+  inseam: [
+    ["cloth", "M 69 36 H 159 V 147 H 61 Z"], ["light", "M 162 56 Q 237 72 234 109 Q 230 142 184 141 Q 160 139 161 125 Z"],
+    ["stitch", "M 170 63 Q 231 78 225 113 Q 219 141 170 132"], ["dark", "M 160 38 V 58 M 160 118 V 147 M 155 59 H 165 M 155 117 H 165"],
+  ],
+  slant: [
+    ["shade", "M 77 36 H 241 L 252 144 H 71 Z"], ["light", "M 106 40 L 185 40 Q 244 73 233 100 Q 222 133 145 128 Z"],
+    ["cloth", "M 77 36 H 123 Q 145 73 230 102 L 252 105 V 144 H 71 Z"],
+    ["stitch", "M 116 38 Q 145 82 229 108"], ["fold", "M 131 107 Q 164 145 229 120"],
+  ],
+  "single-welt": [
+    ["cloth", panel], ["shade", "M 84 61 L 234 70 L 232 97 L 82 88 Z"],
+    ["light", "M 83 72 L 233 81 L 232 97 L 82 88 Z"], ["stitch", "M 83 67 L 234 76 M 83 92 L 232 101 M 89 74 L 88 87 M 228 82 L 227 95"],
+  ],
+  "flap-pocket": [
+    ["cloth", panel], ["shade", "M 88 66 H 232 V 107 H 88 Z"],
+    ["light", "M 82 64 H 238 V 96 L 215 111 H 103 L 82 96 Z"],
+    ["stitch", "M 88 72 V 94 L 107 105 H 213 L 232 93 V 72 M 92 69 H 228"],
+  ],
+  "zip-pocket": [
+    ["cloth", panel], ["shade", "M 76 69 H 244 V 104 H 76 Z"], ["stitch", "M 82 74 H 238 V 99 H 82 Z"],
+    ["zip-across", ""],
+  ],
+  cargo: [
+    ["cloth", "M 76 30 H 243 L 252 148 H 67 Z"], ["shade", "M 105 63 L 241 71 V 132 L 219 144 H 106 Z"],
+    ["light", "M 107 65 H 218 V 144 H 107 Z"], ["cloth", "M 102 55 H 237 V 76 L 214 90 H 105 Z"],
+    ["stitch", "M 112 90 V 138 H 211 V 93 M 109 62 H 230 V 72 L 213 84 M 222 137 L 236 128 V 79"],
+  ],
+  invisible: [
+    ["cloth", "M 82 31 H 137 L 151 142 H 72 Z M 183 31 H 238 L 248 142 H 169 Z"],
+    ["shade", "M 139 38 H 180 V 139 H 139 Z"], ["dark", zipper], ["light", pull],
+    ["stitch", "M 151 43 V 131 M 168 43 V 131"], ["fold", "M 126 35 L 143 141 M 192 35 L 176 141"],
+  ],
+  "center-zip": [
+    ["cloth", panel], ["shade", "M 145 39 H 175 V 128 H 145 Z"], ["dark", zipper], ["light", pull],
+    ["stitch", "M 136 42 V 134 H 184 V 42"],
+  ],
+  separating: [
+    ["cloth", "M 67 34 H 145 V 142 H 54 Z M 175 34 H 253 L 266 142 H 175 Z"],
+    ["shade", "M 129 35 H 146 V 140 H 129 Z M 174 35 H 192 V 140 H 174 Z"],
+    ["dark", "M 148 44 V 122 M 172 44 V 122 M 143 126 H 150 V 140 H 143 Z M 171 126 H 178 V 140 H 171 Z"],
+    ["stitch", "M 132 38 V 139 M 188 38 V 139"], ["fold", "M 62 93 H 128 M 193 93 H 259"],
+  ],
+  fly: [
+    ["cloth", "M 73 29 H 248 L 256 146 H 180 L 160 126 L 143 146 H 64 Z"],
+    ["shade", "M 154 29 H 190 V 96 Q 185 117 154 124 Z"], ["dark", "M 153 29 V 120 Q 153 128 143 144 M 164 38 V 104"],
+    ["stitch", "M 190 33 V 91 Q 190 111 158 120 M 159 120 H 169"],
+    ["light", "M 73 29 H 248 V 49 H 72 Z"],
+  ],
+  "front-band": [
+    ["cloth", panel], ["light", "M 126 39 H 185 V 142 H 126 Z"],
+    ["stitch", "M 133 41 V 141 M 178 41 V 141"], ["fold", "M 155 43 V 138"],
+    ["dark", "M 147 66 H 163 M 147 90 H 163 M 147 114 H 163"],
+  ],
+  polo: [
+    ["cloth", neck], ["shade", "M 137 70 H 186 V 138 H 137 Z"],
+    ["light", "M 135 63 L 162 78 V 136 H 135 Z"],
+    ["stitch", "M 141 72 V 132 H 180 V 62 M 140 126 L 180 135 M 181 126 L 141 135"],
+    ["dark", "M 147 87 H 154 M 147 103 H 154 M 147 119 H 154"],
+  ],
+  buttonhole: [
+    ["cloth", wide], ["stitch", "M 82 84 H 152 Q 161 88 152 94 H 82 Q 74 89 82 84 Z"],
+    ["dark", "M 83 89 H 151 M 78 82 V 96 M 157 82 V 96"], ["button", "M 227 89"],
+  ],
+  "bound-hole": [
+    ["cloth", wide], ["light", "M 100 72 H 220 V 89 H 100 Z"], ["shade", "M 100 89 H 220 V 106 H 100 Z"],
+    ["dark", "M 101 89 H 219 M 101 73 L 114 89 L 101 106 M 219 73 L 207 89 L 219 106"],
+    ["stitch", "M 100 68 H 220 M 100 110 H 220"],
+  ],
+  "neck-facing": [
+    ["cloth", neck], ["light", "M 112 37 Q 160 121 208 37 L 221 45 Q 160 151 99 45 Z"],
+    ["stitch", "M 111 43 Q 160 130 209 43"], ["fold", "M 100 48 Q 160 151 220 48"],
+  ],
+  "bound-neck": [
+    ["cloth", neck], ["shade", "M 113 37 Q 160 121 207 37 L 215 43 Q 160 139 105 43 Z"],
+    ["stitch", "M 108 42 Q 160 130 212 42"], ["dark", "M 113 37 Q 160 121 207 37"],
+  ],
+  "shirt-collar": [
+    ["shade", "M 77 92 Q 160 117 243 92 L 253 117 Q 160 169 67 117 Z"],
+    ["light", "M 83 41 Q 160 65 237 41 L 262 76 L 206 127 L 161 96 L 112 127 L 57 76 Z"],
+    ["stitch", "M 84 46 Q 160 69 236 46 M 71 77 L 113 119 L 160 88 L 206 119 L 252 77 M 76 116 Q 160 160 244 116"],
+    ["dark", "M 160 88 V 101"],
+  ],
+  "flat-collar": [
+    ["cloth", neck], ["light", "M 114 36 Q 140 85 157 80 Q 161 127 115 124 Q 76 119 81 63 Z M 206 36 Q 180 85 163 80 Q 159 127 205 124 Q 244 119 239 63 Z"],
+    ["stitch", "M 88 64 Q 83 116 117 119 Q 149 121 153 91 M 232 64 Q 237 116 203 119 Q 171 121 167 91"],
+  ],
+  "stand-collar": [
+    ["cloth", "M 51 121 L 111 105 Q 160 149 209 105 L 269 121 L 277 148 H 43 Z"],
+    ["shade", "M 83 62 Q 160 91 237 62 Q 255 64 253 86 L 247 113 Q 160 148 73 113 L 67 86 Q 65 64 83 62 Z"],
+    ["stitch", "M 78 71 Q 159 100 242 71 M 78 110 Q 159 140 242 110"], ["dark", "M 236 93 H 246"],
+  ],
+  lapel: [
+    ["cloth", "M 129 27 L 78 41 L 49 143 H 271 L 242 41 L 191 27 Z"],
+    ["shade", "M 131 25 Q 160 38 189 25 L 209 42 L 184 66 L 195 73 L 162 134 L 125 73 L 136 66 L 111 42 Z"],
+    ["light", "M 111 42 L 136 66 L 125 73 L 162 134 L 104 86 L 116 73 L 95 67 Z M 209 42 L 184 66 L 195 73 L 162 134 L 216 86 L 204 73 L 225 67 Z"],
+    ["stitch", "M 116 44 L 142 66 L 131 75 M 204 44 L 178 66 L 189 75"],
+    ["fold", "M 144 51 L 162 131 M 176 51 L 162 131"],
+  ],
+  "knit-neck": [
+    ["cloth", neck], ["shade", "M 115 36 Q 160 100 205 36 L 218 45 Q 160 142 102 45 Z"],
+    ["line", "M 113 41 L 110 46 M 124 55 L 119 60 M 136 66 L 131 73 M 149 73 L 146 80 M 160 77 V 85 M 171 73 L 174 80 M 184 66 L 189 73 M 196 55 L 201 60 M 207 41 L 210 46"],
+    ["stitch", "M 104 49 Q 160 139 216 49"],
+  ],
+  "set-sleeve": [
+    ["cloth", sleeve], ["light", "M 116 38 Q 160 5 205 38 L 213 65 Q 162 43 108 65 Z"],
+    ["stitch", "M 112 54 Q 160 1 209 54 M 116 59 Q 159 19 205 59"],
+    ["dark", "M 118 36 L 129 45 M 193 43 L 203 34 M 159 15 V 29"],
+  ],
+  "flat-sleeve": [
+    ["cloth", "M 54 38 L 126 39 Q 160 96 194 39 L 266 38 L 245 91 L 75 91 Z"],
+    ["light", "M 109 139 Q 116 82 160 75 Q 204 82 211 139 Z"],
+    ["stitch", "M 115 105 Q 159 48 205 105"], ["dark", "M 159 74 V 85 M 126 91 L 133 96 M 194 91 L 186 96"],
+  ],
+  raglan: [
+    ["cloth", "M 135 34 Q 160 62 185 34 L 227 42 L 270 109 L 231 127 L 216 104 V 148 H 104 V 104 L 89 127 L 50 109 L 93 42 Z"],
+    ["shade", "M 135 34 L 93 42 L 50 109 L 89 127 L 104 104 Z M 185 34 L 227 42 L 270 109 L 231 127 L 216 104 Z"],
+    ["stitch", "M 132 35 Q 104 80 103 104 M 188 35 Q 216 80 217 104"],
+  ],
+  tower: [
+    ["cloth", sleeve], ["shade", "M 146 51 L 167 35 L 190 52 V 137 H 146 Z"],
+    ["light", "M 152 56 H 164 V 137 H 152 Z"], ["stitch", "M 171 44 L 185 54 V 135 M 148 137 V 55 L 165 44 M 150 64 H 187"],
+  ],
+  cuff: [
+    ["cloth", "M 71 43 L 246 43 L 237 135 H 82 Z"], ["light", "M 78 88 H 243 Q 250 88 250 95 V 130 Q 250 136 243 136 H 78 Q 71 136 71 130 V 95 Q 71 88 78 88 Z"],
+    ["stitch", "M 78 94 H 244 V 130 H 77 V 95 Z"], ["dark", "M 95 111 H 114 M 124 67 V 87 M 146 63 V 87 M 234 43 V 88"],
+    ["button", "M 221 111"],
+  ],
+  "knit-cuff": [
+    ["cloth", sleeve], ["shade", "M 92 111 Q 160 132 228 111 L 216 147 Q 160 163 104 147 Z"],
+    ["line", "M 105 116 L 114 149 M 119 119 L 126 153 M 134 122 L 139 154 M 148 124 L 150 156 M 160 124 V 157 M 173 123 L 170 155 M 187 122 L 182 154 M 202 118 L 195 152 M 217 115 L 208 149"],
+    ["stitch", "M 95 115 Q 160 136 225 115"],
+  ],
+  "jacket-sleeve": [
+    ["cloth", "M 94 32 H 224 L 234 140 H 81 Z"], ["shade", "M 161 34 L 170 75 H 198 V 139 H 172 V 81 Z"],
+    ["stitch", "M 174 139 V 77 L 196 73 M 85 134 H 229"],
+    ["button-small", "M 183 88 M 183 105 M 183 122"],
+  ],
+  "straight-band": [
+    ["cloth", skirt], ["light", "M 98 36 H 234 V 65 H 89 Z"], ["stitch", "M 97 41 H 229 V 60 H 91"],
+    ["dark", "M 211 51 H 225 M 160 66 V 117"],
+  ],
+  "shaped-band": [
+    ["cloth", "M 82 49 Q 160 28 238 49 L 261 137 H 59 Z"],
+    ["light", "M 82 49 Q 160 28 238 49 L 246 78 Q 160 65 74 78 Z"],
+    ["stitch", "M 81 55 Q 160 36 239 55 M 76 73 Q 160 59 244 73"],
+    ["fold", "M 119 77 L 112 137 M 201 77 L 208 137"],
+  ],
+  "elastic-case": [
+    ["cloth", skirt], ["light", "M 98 35 H 222 L 233 67 H 87 Z"],
+    ["shade", "M 105 44 H 211 V 59 H 103 Z"], ["stitch", "M 89 68 H 187 M 208 68 H 230"],
+    ["dark", "M 191 57 Q 196 69 207 70 Q 221 76 216 86"],
+  ],
+  "elastic-direct": [
+    ["cloth", skirt], ["shade", "M 101 32 Q 160 24 219 32 L 229 63 Q 160 57 91 63 Z"],
+    ["line", "M 106 34 L 101 61 M 119 32 L 115 60 M 133 31 L 129 59 M 146 29 L 144 58 M 160 29 V 57 M 174 29 L 176 58 M 187 31 L 191 59 M 201 32 L 205 60 M 214 34 L 219 61"],
+    ["stitch", "M 93 63 Q 160 57 227 63"], ["fold", "M 107 64 L 94 120 M 123 61 L 118 116 M 197 61 L 202 116 M 213 64 L 226 120"],
+  ],
+  loops: [
+    ["cloth", skirt], ["light", "M 98 40 H 222 L 231 70 H 89 Z"], ["shade", "M 113 35 H 126 V 78 H 113 Z M 194 35 H 207 V 78 H 194 Z"],
+    ["stitch", "M 112 39 H 127 M 112 73 H 127 M 193 39 H 208 M 193 73 H 208 M 92 65 H 112 M 127 65 H 193 M 208 65 H 228"],
+  ],
+  drawstring: [
+    ["cloth", skirt], ["light", "M 98 36 H 222 L 234 72 H 86 Z"], ["stitch", "M 88 69 H 232"],
+    ["eyelets", "M 142 54 M 178 54"], ["dark", "M 142 54 Q 127 63 139 80 Q 168 112 139 127 M 178 54 Q 193 63 181 80 Q 162 101 185 122"],
+  ],
+  dart: [
+    ["cloth", panel], ["shade", "M 118 141 L 164 60 L 198 141 Z"],
+    ["stitch", "M 118 140 L 164 60 L 198 140"], ["fold", "M 164 61 L 158 141"], ["cross", "M 164 60"],
+  ],
+  "double-dart": [
+    ["cloth", panel], ["light", "M 160 48 L 181 92 L 160 135 L 139 92 Z"],
+    ["stitch", "M 160 48 L 181 92 L 160 135 L 139 92 Z"],
+    ["fold", "M 160 46 V 139 M 128 92 H 191"],
+  ],
+  princess: [
+    ["cloth", top], ["shade", "M 115 34 L 135 28 Q 120 55 140 84 Q 154 104 130 145 H 95 L 85 85 Q 116 76 115 34 Z"],
+    ["stitch", "M 135 31 Q 119 53 139 83 Q 155 103 130 144"], ["dark", "M 131 70 L 140 67 M 137 83 L 146 79"],
+  ],
+  pleat: [
+    ["cloth", skirt], ["shade", "M 116 36 H 128 L 166 139 H 143 Z M 156 36 H 168 L 205 139 H 182 Z M 196 36 H 208 L 246 139 H 224 Z"],
+    ["fold", "M 124 39 L 153 136 M 164 39 L 192 136 M 204 39 L 235 136"],
+    ["stitch", "M 99 42 H 222"],
+  ],
+  "box-pleat": [
+    ["cloth", skirt], ["shade", "M 125 35 H 160 V 139 L 106 139 Z M 195 35 H 160 V 139 L 214 139 Z"],
+    ["light", "M 143 35 H 160 V 139 L 129 139 Z M 177 35 H 160 V 139 L 191 139 Z"],
+    ["fold", "M 143 39 L 129 137 M 177 39 L 191 137"], ["stitch", "M 99 42 H 222"], ["dark", "M 160 42 V 132"],
+  ],
+  gather: [
+    ["cloth", "M 93 53 H 227 V 76 H 93 Z"], ["shade", "M 93 76 H 227 L 253 124 Q 240 144 213 131 Q 190 152 160 136 Q 130 152 107 131 Q 80 144 67 124 Z"],
+    ["line", "M 106 78 L 83 126 M 121 78 L 106 130 M 134 78 L 127 137 M 146 78 L 142 138 M 161 78 V 133 M 174 78 L 178 138 M 186 78 L 193 137 M 199 78 L 214 130 M 214 78 L 237 126"],
+    ["stitch", "M 92 79 H 228 M 89 85 H 231"],
+  ],
+  "double-hem": [
+    ["cloth", panel], ["shade", "M 56 110 H 262 L 265 142 H 55 Z"], ["light", "M 56 111 H 259 L 259 123 H 56 Z"],
+    ["stitch", "M 57 114 H 262"], ["fold", "M 58 136 H 262"],
+  ],
+  "blind-hem": [
+    ["cloth", panel], ["light", "M 55 106 H 262 L 265 142 H 55 Z"], ["fold", "M 56 106 H 262"],
+    ["blind", "M 61 109 H 257"],
+  ],
+  "baby-hem": [
+    ["cloth", "M 58 49 H 253 Q 246 106 267 135 H 50 Q 67 92 58 49 Z"],
+    ["shade", "M 55 125 H 262 L 267 135 H 50 Z"], ["stitch", "M 55 128 H 263"],
+  ],
+  "cover-hem": [
+    ["cloth", panel], ["light", "M 56 110 H 263 L 265 142 H 55 Z"],
+    ["stitch", "M 56 117 H 263 M 56 124 H 263"],
+    ["fold", "M 56 110 H 262"],
+  ],
+  slit: [
+    ["cloth", "M 78 33 H 240 L 259 142 H 172 L 160 85 L 148 142 H 60 Z"],
+    ["light", "M 160 85 L 148 142 H 136 L 155 85 Z M 160 85 L 172 142 H 184 L 165 85 Z"],
+    ["stitch", "M 160 35 V 79 M 155 85 L 139 140 M 165 85 L 181 140"], ["dark", "M 152 83 H 168"],
+  ],
+  vent: [
+    ["cloth", skirt], ["shade", "M 160 80 L 195 89 V 139 H 160 Z"],
+    ["light", "M 159 76 L 179 84 V 139 H 159 Z"],
+    ["dark", "M 160 35 V 80 M 179 84 V 139"], ["stitch", "M 160 77 L 195 89 M 163 135 H 249 M 70 135 H 156"],
+  ],
+  bagged: [
+    ["cloth", "M 111 35 L 140 25 Q 160 57 180 25 L 209 35 L 257 110 L 224 129 L 205 100 L 215 146 H 105 L 115 100 L 96 129 L 63 110 Z"],
+    ["light", "M 141 36 Q 160 72 179 36 L 205 49 L 191 127 Q 160 137 129 127 L 115 49 Z"],
+    ["stitch", "M 119 49 L 133 127 Q 160 138 187 127 L 201 49 M 84 110 L 105 123 M 215 123 L 236 110 M 109 140 H 211"],
+    ["fold", "M 158 67 V 117 M 165 67 V 117"],
+  ],
+  "free-lining": [
+    ["cloth", skirt], ["light", "M 108 38 H 212 L 239 120 H 81 Z"],
+    ["stitch", "M 108 43 H 212 M 84 115 H 236 M 160 44 V 74"], ["fold", "M 160 74 V 117"],
+  ],
+  "all-facing": [
+    ["cloth", top],
+    ["light", "M 115 34 L 135 28 Q 160 62 185 28 L 205 34 Q 204 76 235 85 L 230 103 Q 203 93 193 59 Q 160 88 127 59 Q 117 93 90 103 L 85 85 Q 116 76 115 34 Z"],
+    ["stitch", "M 119 37 Q 121 76 90 90 M 137 35 Q 160 67 183 35 M 201 37 Q 199 76 230 90"],
+  ],
+  fusible: [
+    ["cloth", "M 83 48 H 204 L 240 109 L 140 140 L 65 99 Z"],
+    ["shade", "M 112 35 H 205 L 255 92 L 173 122 L 102 80 Z"],
+    ["light", "M 112 35 H 205 L 255 92 L 222 107 L 199 77 Z"],
+    ["line", "M 125 81 L 162 103 M 140 72 L 181 98 M 157 68 L 200 93"],
+  ],
+  "stay-tape": [
+    ["cloth", neck], ["light", "M 110 45 Q 160 130 210 45 L 221 50 Q 160 152 99 50 Z"],
+    ["stitch", "M 108 50 Q 160 137 212 50"],
+  ],
+  "shoulder-pad": [
+    ["cloth", "M 55 119 L 138 42 L 206 38 L 265 109 L 213 116 L 187 83 L 161 141 Z"],
+    ["light", "M 135 50 Q 166 24 212 46 L 229 77 Q 189 57 145 82 Z"],
+    ["shade", "M 212 46 Q 244 66 262 105 L 252 113 Q 235 81 219 70 Z"],
+    ["stitch", "M 210 52 Q 235 71 252 107"],
+  ],
+};
+
+const palettes = {
+  seams: ["#eee1ca", "#d4b68f", "#f0d7b5", "#b99266"],
+  pockets: ["#f1e2d4", "#d5ab93", "#e7c7b1", "#c58672"],
+  closures: ["#e6e9df", "#b6c0ab", "#e2e6d7", "#9aa78f"],
+  neck: ["#ecdfd5", "#c8a78c", "#e2c6af", "#ae816a"],
+  sleeves: ["#e1e9e5", "#a9bcb5", "#d5e0dc", "#88a49a"],
+  waist: ["#efe6d5", "#c9b394", "#ecdbba", "#ab9275"],
+  shape: ["#ebdfe2", "#cfafba", "#edd8dd", "#b78f9e"],
+  hems: ["#e6e9d8", "#bdc39d", "#e4e6cd", "#a6aa79"],
+  lining: ["#e6e4ed", "#bdb9cc", "#dfdce9", "#a49cb9"],
+};
+
+function drawDiagram(canvas, item) {
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  const [background, cloth, light, shade] = palettes[item.category];
+  context.scale(2, 2);
+  context.lineJoin = "round";
+  context.lineCap = "round";
+  const gradient = context.createLinearGradient(0, 0, 320, 176);
+  gradient.addColorStop(0, "#faf3e9");
+  gradient.addColorStop(1, background);
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 320, 176);
+
+  context.fillStyle = "#795a4438";
+  for (let x = 9; x < 320; x += 9) {
+    for (let y = 9; y < 176; y += 9) context.fillRect(x, y, .65, .65);
+  }
+
+  const fills = { cloth, light, shade };
+  for (const [kind, geometry] of recipes[item.id]) {
+    const path = new Path2D(geometry);
+    context.setLineDash([]);
+    context.strokeStyle = "#624b42";
+    context.lineWidth = 1.35;
+
+    if (kind in fills) {
+      context.save();
+      context.shadowColor = "#30251831";
+      context.shadowBlur = 5;
+      context.shadowOffsetY = 2;
+      context.fillStyle = fills[kind];
+      context.fill(path);
+      context.restore();
+      context.save();
+      context.clip(path);
+      context.fillStyle = "#ffffff38";
+      for (let y = 0; y < 176; y += 2.5) context.fillRect(0, y, 320, .5);
+      context.fillStyle = "#57453414";
+      for (let x = 0; x < 320; x += 3) context.fillRect(x, 0, .45, 176);
+      context.restore();
+    } else if (kind === "stitch" || kind === "fold") {
+      context.setLineDash(kind === "stitch" ? [3.4, 3.2] : [5, 4]);
+      context.lineWidth = kind === "stitch" ? 1.7 : 1.05;
+      context.strokeStyle = kind === "stitch" ? "#8f3227" : "#6c5548";
+    } else if (kind === "dark") {
+      context.lineWidth = 2;
+    } else if (kind === "zip-across") {
+      context.save();
+      context.translate(247, -74);
+      context.rotate(Math.PI / 2);
+      context.stroke(new Path2D(zipper));
+      context.fillStyle = light;
+      context.fill(new Path2D(pull));
+      context.stroke(new Path2D(pull));
+      context.restore();
+    } else if (["button", "button-small", "eyelets", "cross"].includes(kind)) {
+      for (const [, x, y] of geometry.matchAll(/M (\d+) (\d+)/g)) {
+        drawMarker(context, Number(x), Number(y), kind);
+      }
+    } else if (kind === "overcast" || kind === "blind") {
+      const last = kind === "overcast" ? 245 : 251;
+      const y = 109;
+      const bottom = kind === "overcast" ? 120 : 116;
+      context.strokeStyle = "#8f3227";
+      context.beginPath();
+      for (let x = 59; x < last; x += 6) {
+        context.moveTo(x, y);
+        context.lineTo(x + 2.5, bottom);
+        context.lineTo(x + 6, y);
+      }
+      context.stroke();
+    }
+
+    context.stroke(path);
+  }
+}
+
+function drawMarker(context, x, y, kind) {
+  if (kind === "cross") {
+    context.stroke(new Path2D("M " + (x - 4) + " " + y + " h 8 M " + x + " " + (y - 4) + " v 8"));
+    return;
+  }
+  const radius = kind === "button" ? 14 : 5;
+  context.beginPath();
+  context.arc(x, y, radius, 0, Math.PI * 2);
+  context.fillStyle = "#e7d4be";
+  context.fill();
+  context.stroke();
+  if (kind === "eyelets") {
+    context.beginPath();
+    context.arc(x, y, 2, 0, Math.PI * 2);
+    context.stroke();
+    return;
+  }
+  context.fillStyle = "#624b42";
+  const gap = radius / 3;
+  context.fillRect(x - gap - .9, y - .9, 1.8, 1.8);
+  context.fillRect(x + gap - .9, y - .9, 1.8, 1.8);
+}
+
+const garmentSources = {
+  shirt: ["Thread Theory · Пошив рубашки по этапам с фотографиями (EN)", "https://threadtheory.ca/blogs/sew-alongs/tagged/fairfield-sew-along"],
+  ru: ["Учебно-методический комплекс по профессии «Портной» · Мужская сорочка", "https://nsportal.ru/npo-spo/sfera-obsluzhivaniya/library/2023/11/01/umk"],
+  pantsRu: ["СевКавГА · Технология швейных изделий", "https://ncsa.ru/institutes/fdii/eduRpd/upload/54-03-01-dk/2023/tekhnologiya_shveynykh_izdeliy.pdf#page=50"],
+  polo: ["Thread Theory · Планка, воротник и сборка поло (EN)", "https://threadtheory.ca/blogs/sew-alongs"],
+  chinos: ["Thread Theory · Карманы, гульфик и пояс брюк (EN)", "https://threadtheory.ca/blogs/sew-alongs/tagged/jedediah-sew-along"],
+  jeans: ["Thread Theory · Поэтапная сборка джинсов (EN)", "https://threadtheory.ca/blogs/sew-alongs/tagged/jeans-sew-along"],
+  cargo: ["Thread Theory · Рабочие брюки и варианты карманов (EN)", "https://threadtheory.ca/blogs/sew-alongs/tagged/jutland-sew-along-add-ons"],
+  vest: ["Thread Theory · Карманы, основа и подкладка жилета (EN)", "https://threadtheory.ca/blogs/sew-alongs/tagged/belvedere-waistcoat-sew-along"],
+  tee: ["WeAllSew · Технология пошива трикотажной футболки (EN)", "https://weallsew.com/custom-t-shirt-overlocker/"],
+  raglan: ["Thread Theory · Пошив реглана и другие уроки (EN)", "https://threadtheory.ca/blogs/sew-alongs?page=12"],
+  hood: ["Thread Theory · Сборка капюшона (EN)", "https://threadtheory.ca/blogs/sew-alongs?page=2"],
+  zip: ["Thread Theory · Молния и отделка толстовки (EN)", "https://threadtheory.ca/blogs/sew-alongs/carmanah-4"],
+  tie: ["Purl Soho · Пошив галстука с иллюстрациями (EN)", "https://www.purlsoho.com/create/2009/05/21/mollys-sketchbook-fathers-day-tie/"],
+  bow: ["Elna · Иллюстрированная инструкция по бабочке-самовязу (EN)", "https://global.elna.com/wp-content/uploads/sites/3/2020/03/Marillon_tutoriel_EN_v2.pdf#page=3"],
+  prebow: ["WeAllSew · Бабочка с регулируемой застёжкой (EN)", "https://weallsew.com/how-to-make-a-bow-tie-by-idilvice/"],
+  training: ["Purdue Extension · Программа по технике шитья (EN)", "https://www.extension.purdue.edu/extmedia/4H/4-H-929-W.pdf#page=6"],
+};
+
+const garmentGroups = {
+  shirts: "Рубашки",
+  knits: "Трикотаж",
+  trousers: "Брюки и шорты",
+  vests: "Жилеты",
+  accessories: "Аксессуары",
+};
+
+function lesson(id, title, action, check, node) {
+  return { id, title, action, check, node };
+}
+
+const operations = {
+  mark: lesson("mark", "Сверьте детали и метки", "Разложите крой лицом вверх по парным деталям. Сверьте припуски, направление долевой, линии сгиба и контрольные метки с лекалами. Мелом отметьте изнанку похожих деталей.", "Левая и правая детали зеркальны, все парные метки перенесены."),
+  reinforce: lesson("reinforce", "Укрепите участки застёжки и мелкие детали", "Продублируйте отмеченные участки по выкройке. Проверьте нагрев и внешний вид на обрезке. После приклеивания дайте деталям остыть на столе.", "Клеевая прикрепилась без пузырей и отпечатков.", "fusible"),
+  frontBand: lesson("frontBand", "Сформируйте борта рубашки", "Заутюжьте цельнокроеные планки по меткам или притачайте отдельные по выкройке. Закройте внутренний срез и отстрочите. Сложите борта с перекрытием по середине переда.", "По всей длине одинаковая ширина, низ и верх совпадают.", "front-band"),
+  chest: lesson("chest", "Нашейте нагрудный карман", "Обработайте вход, заутюжьте боковые и нижний припуски по шаблону. Перенесите положение на полочку. Настрочите карман с закрепками в верхних углах, пока полочка плоская.", "Вход открыт, карман стоит ровно, углы укреплены.", "patch"),
+  chestFlap: lesson("chestFlap", "Сшейте карманы с клапанами", "Настрочите обработанные карманы на плоские полочки. Обтачайте клапаны, подрежьте углы, выверните. Притачайте клапаны выше входов и отверните вниз.", "Клапаны закрывают входы, парные карманы совпадают по уровню.", "patch"),
+  backDarts: lesson("backDarts", "Выполните вытачки спинки", "Совместите линии каждой вытачки. Стачайте от широкой части к концам, постепенно сводя строчку к сгибу. Завяжите нитки на концах и приутюжьте на колодке.", "Вершины плавные, без пузырей; правая вытачка повторяет левую.", "double-dart"),
+  backPleat: lesson("backPleat", "Заложите складку спинки", "По меткам заложите складку верхнего среза спинки. Сметайте и закрепите внутри припуска до притачивания кокетки.", "Середина складки совпадает с серединой спинки.", "box-pleat"),
+  yoke: lesson("yoke", "Соберите спинку и двойную кокетку", "Вложите верх спинки между двумя кокетками и стачайте. Соедините наружную кокетку с полочками по плечам. Закройте плечевые швы внутренней кокеткой способом, предусмотренным вашей выкройкой.", "Со стороны тела срезы кокетки закрыты, плечи не перекручены.", "lapped"),
+  sleeveOpening: lesson("sleeveOpening", "Обработайте разрезы длинных рукавов", "На плоских рукавах разметьте разрезы зеркально. Притачайте планки, разрежьте и закрепите нижние углы разреза в порядке, заданном выкройкой. До манжет оставьте низ открытым.", "Планки обращены к задней части соответствующего рукава.", "tower"),
+  openSleeves: lesson("openSleeves", "Втачайте рукава в открытые проймы", "Разложите полочки и спинку с соединёнными плечами. Совместите вершину оката, переднюю и заднюю метки, притачайте рукава. Затем одной строчкой на каждой стороне закройте нижний шов рукава и бок изделия.", "Поперечные швы сходятся в подмышке, рукава не перекручены.", "flat-sleeve"),
+  setSleeves: lesson("setSleeves", "Закройте бока и втачайте рукава", "Стачайте боковые швы изделия и швы рукавов. Вложите каждый рукав в свою пройму лицом к лицу, совместите контрольные знаки и распределите посадку оката.", "Окат гладкий, поперечные метки совпадают, под рукой нет защипов.", "set-sleeve"),
+  raglan: lesson("raglan", "Стачайте четыре шва реглана", "Различите передние и задние метки рукава. Притачайте рукава сначала к переду, затем к спинке. Совместите подмышечные точки и закройте бока вместе с нижними швами рукавов.", "Правый и левый реглан симметричны, горловина сохраняет размер.", "raglan"),
+  cuffs: lesson("cuffs", "Притачайте манжеты", "Заложите складки низа рукава до длины манжеты. Обтачайте манжеты, выверните, притачайте наружную сторону к рукаву, затем закройте шов внутренней стороной.", "Манжета свободно застёгивается на запястье, углы и длина пары совпадают.", "cuff"),
+  sleeveHem: lesson("sleeveHem", "Подшейте короткие рукава", "Отмерьте длину обоих рукавов от одинаковых точек. Заутюжьте низ в два сгиба по выкройке и прострочите по кругу.", "Оба рукава одинаковой длины, подгибка не перетягивает край.", "double-hem"),
+  collar: lesson("collar", "Соберите воротник и стойку", "Обтачайте воротник, подрежьте углы и выверните. Вложите воротник между стойками. Наружную стойку притачайте к горловине, совместив середину спинки и концы, затем закройте шов внутренней стойкой.", "Углы воротника одинаковы, концы стойки совпадают с бортами.", "shirt-collar"),
+  stand: lesson("stand", "Чисто обработайте воротник-стойку", "Стачайте детали стойки по концам и верхнему краю. Притачайте наружную стойку к вырезу и закройте шов подогнутым внутренним краем. Приутюжьте на округлой колодке.", "Стойка без заломов и совпадает с верхними концами планки.", "stand-collar"),
+  shirtHem: lesson("shirtHem", "Обработайте нижний край", "Сверьте длину на примерке. Заутюжьте узкую двойную подгибку, распределяя полноту по дуге. Прострочите от борта до борта.", "Длина планок совпадает, скруглённые участки лежат гладко.", "double-hem"),
+  buttons: lesson("buttons", "Разметьте петли и пришейте пуговицы", "Сметайте изделие в застёгнутом виде и проверьте перекрытие. Проверьте длину петли на образце из такого же пакета ткани. Обметайте и прорежьте петли; пуговицы отметьте через них.", "Поперечные уровни совпадают, застёжка держит без натяжения.", "buttonhole"),
+  snaps: lesson("snaps", "Установите кнопки", "Разметьте пары на сложенных бортах и продублируйте места установки. Пробейте одну кнопку на образце такой же толщины. Установите остальные половины подходящими насадками.", "Все пары застёгиваются с умеренным усилием, ткань у креплений цела.", "fusible"),
+  shoulder: lesson("shoulder", "Соедините плечевые швы", "Сложите перед и спинку лицом к лицу. Совместите края горловины и проймы, стачайте плечи. Для трикотажа при необходимости проложите стабилизирующую ленту.", "Оба плеча одинаковой длины и не растянуты.", "stay-tape"),
+  knitTest: lesson("knitTest", "Настройте эластичную строчку", "На обрезке из двух слоёв проверьте иглу для трикотажа и натяжение. Выберите оверлок или подходящую эластичную строчку машины.", "При требуемом растяжении стежки не рвутся, края не волнуются.", "overlock"),
+  neckband: lesson("neckband", "Притачайте эластичную бейку", "Замкните бейку в кольцо и сложите вдоль. Совместите контрольные точки горловины и бейки. Притачайте, равномерно распределяя натяжение бейки.", "Вырез лежит плоско и достаточно растягивается при надевании.", "knit-neck"),
+  knitHem: lesson("knitHem", "Подшейте низ и рукава", "Отметьте длину на примерке. Приутюжьте припуск и притачайте эластичной строчкой, двойной иглой или распошивальной машиной. Ведите ткань без растяжения.", "Парные рукава одинаковы, строчка эластична, край плоский.", "cover-hem"),
+  knitBodyHem: lesson("knitBodyHem", "Подшейте нижний край", "Разметьте длину на примерке. Подогните низ и закрепите эластичной строчкой, ведя ткань без растяжения.", "Строчка выдерживает растяжение, низ без волн.", "cover-hem"),
+  knitCuffs: lesson("knitCuffs", "Притачайте манжеты рукавов", "Замкните каждую манжету в кольцо, сложите вдоль. Совместите метки и швы, растяните только манжету до длины низа рукава и притачайте.", "Кисть проходит свободно, манжеты не перекручены.", "knit-cuff"),
+  bandHem: lesson("bandHem", "Притачайте нижнюю трикотажную планку", "У изделия без разъёма замкните полоску в кольцо. Для модели на молнии подготовьте отдельный открытый пояс, совместите его концы с бортами. Сложите вдоль и притачайте по контрольным знакам.", "На линии низа нет складок, концы пары бортов на одном уровне.", "knit-cuff"),
+  poloPlacket: lesson("poloPlacket", "Подготовьте короткую застёжку поло", "Укрепите место разреза. Притачайте планки по одинаковым линиям и надсеките низ только после проверки строчек. Оставьте верх планок для соединения с воротником, если этого требует выкройка.", "Концы строчек на одном уровне, надсечки не повредили строчки.", "polo"),
+  henleyPlacket: lesson("henleyPlacket", "Соберите планку хенли", "Приметайте планки к усиленному переду, притачайте и разрежьте между строчками. Выпустите концы у выреза, чтобы закрыть их бейкой при обработке горловины. Закрепите треугольник разреза вместе с планками.", "Планка плоская, нижний угол укреплён, борт перекрывается.", "polo"),
+  poloCollar: lesson("poloCollar", "Притачайте воротник поло и закройте планку", "Соберите плечи. Сложите воротник, обработайте концы, совместите его середину с центром спинки. Притачайте к горловине, закройте верхние торцы планок и окончательно закрепите низ застёжки.", "Кончики воротника симметричны, переходы к планкам чистые.", "polo"),
+  henleyNeck: lesson("henleyNeck", "Окантуйте горловину до планок", "Стачайте плечи. Отметьте середину открытой бейки и спинки. Притачайте бейку между краями планок, равномерно распределяя её натяжение. Закройте концы по конструкции планки.", "Вырез прилегает, концы бейки не видны со стороны застёжки.", "knit-neck"),
+  hood: lesson("hood", "Соберите капюшон и притачайте к горловине", "Стачайте средний шов капюшона. Если предусмотрены подкладка или обтачка, соберите и закройте ими лицевой край. Совместите середину капюшона со спинкой и метки с горловиной.", "Капюшон симметричен и тянет горловину одинаково с обеих сторон.", "stay-tape"),
+  kangaroo: lesson("kangaroo", "Подготовьте карман-кенгуру", "Обработайте входы по выкройке. Заутюжьте остальные края и настрочите карман на плоский перед. Для модели на молнии закрепите каждую половину на своей полочке, оставив припуски у борта.", "Входы открыты, на застёгнутом изделии карманы совпадают по высоте.", "patch"),
+  jacketZip: lesson("jacketZip", "Втачайте разъёмную молнию", "Укрепите борта и перенесите на тесьму отметки низа, карманов и горловины. Притачайте обе стороны, затем закройте тесьму обтачками, если они есть в крое.", "Молния двигается свободно, в закрытом виде карманы и низ совпадают.", "separating"),
+  dartsPants: lesson("dartsPants", "Обработайте вытачки и складки брюк", "Стачайте задние вытачки и заложите передние складки, если они предусмотрены лекалами. Заутюжьте в указанную сторону. Если есть передняя подкладка, подготовьте её по выкройке и закрепите на половинках до сборки.", "Талиевые срезы после складок и вытачек соответствуют длине пояса.", "dart"),
+  backYoke: lesson("backYoke", "Стачайте джинсовые кокетки", "Притачайте кокетки к задним половинкам. Заутюжьте припуски в сторону, указанную выкройкой, и отстрочите. Сверьте пересечение кокеток у среднего шва.", "Кокетки правой и левой половинок на одной высоте.", "lapped"),
+  slant: lesson("slant", "Обработайте передние карманы с бочком", "Сформируйте вход на каждой передней половинке, закройте его мешковиной и подложите бочок. Стачайте мешковины и закрепите их у талиевых и боковых срезов.", "Контур передней половинки восстановлен, мешковины не стянуты.", "slant"),
+  jeanFront: lesson("jeanFront", "Соберите передние джинсовые карманы", "Нашейте монетный карман на подзор, если он предусмотрен. Обработайте фигурный вход, отстрочите и соедините подзор с мешковиной. Закрепите мешковины в верхнем срезе.", "Пара входов симметрична, подзоры закрывают подкладочную ткань.", "slant"),
+  rearWelt: lesson("rearWelt", "Обработайте задние карманы в рамку", "На открытых задних половинках продублируйте входы. Перепроверьте положение, перед тем как прорезать рамки. Соберите мешковины, не прихватывая ими лишние слои основной ткани.", "Обтачки сходятся, углы закреплены, карманы на одном уровне.", "double-welt"),
+  rearPatch: lesson("rearPatch", "Настрочите задние карманы", "Сверьте точки установки на двух задних половинках. Обработайте верх и заутюжьте контур карманов по шаблону. Настрочите и укрепите входы.", "Одинаково расположены по высоте и по расстоянию от среднего шва.", "patch"),
+  fly: lesson("fly", "Соберите гульфик с молнией", "Подготовьте откосок, затем закрепите молнию и гульфик до соединения штанин. В застёгнутом виде совместите линии середины переда и нанесите кривую отстрочки.", "Молния скрыта, её низ закреплён, зубцы не захватывают ткань.", "fly"),
+  sidePants: lesson("sidePants", "Стачайте боковые швы", "Сложите переднюю и заднюю половинки каждой штанины лицом к лицу по боковым срезам. Совместите метки, сметайте и проведите примерку, если предусмотрена. Стачайте и обработайте припуски.", "Длины боковых срезов согласованы, боковой шов не уходит вперёд и назад.", "plain"),
+  inseamPocket: lesson("inseamPocket", "Обработайте карманы при сборке боков", "Притачайте мешковины к участкам входа. Стачайте каждый бок выше и ниже входа, замкните мешковину. Закрепите её к припуску согласно выкройке.", "Вход прилегает, мешковина направлена к переду.", "inseam"),
+  cargo: lesson("cargo", "Настрочите карго на боковые швы", "Соберите объёмные карманы и клапаны. Расположите их симметрично поверх готовых боковых швов, пока шаговые швы открыты. Настрочите карманы и клапаны по разметке.", "На левом и правом боках одинаковая высота, клапаны перекрывают входы.", "cargo"),
+  legs: lesson("legs", "Замкните шаговые и средний швы", "Стачайте шаговые срезы каждой штанины. Вложите одну штанину, вывернутую на лицо, в другую лицом к лицу. Совместите шаговые точки и стачайте оставшийся участок среднего шва до уже обработанной застёжки.", "В области шага швы сходятся, линия талии без ступеньки.", "plain"),
+  elasticLegs: lesson("elasticLegs", "Соберите штанины и средний шов", "Замкните нижнюю часть каждой штанины по шаговым срезам. Одну штанину, вывернутую на лицевую сторону, вложите в другую. Соедините средний шов от линии талии переда до спинки, совмещая шаговые точки.", "Обе штанины направлены вперёд, швы сходятся в точке шага.", "plain"),
+  trouserWaist: lesson("trouserWaist", "Притачайте пояс и оформите застёжку", "Примерьте верх и уточните его длину. При необходимости заложите основания шлёвок по меткам. Притачайте пояс, обтачайте концы и закройте внутренний край. Установите предусмотренный лекалами крючок или пуговицу.", "Верх пояса горизонтален, концы совпадают, середина переда на месте.", "straight-band"),
+  loops: lesson("loops", "Закрепите шлёвки", "Согните свободные концы шлёвок по высоте ремня и закрепите их прочной поперечной строчкой. Избегайте лишней толщины на пересечениях припусков.", "Все шлёвки держат ремень и имеют одну высоту.", "loops"),
+  elastic: lesson("elastic", "Соберите пояс с резинкой", "Сформируйте кулиску по лекалам. Оставьте отверстие, проденьте резинку, примерьте длину и соедините концы. Закройте отверстие после проверки.", "Резинка лежит плоско и растягивается до ширины бёдер.", "elastic-case"),
+  elasticOpen: lesson("elasticOpen", "Притачайте открытую резинку", "Сшейте резинку в кольцо, распределите верхний срез по контрольным точкам и притачайте эластичной строчкой, растягивая резинку между метками.", "Пояс растягивается достаточно, сборка равномерна, тесьма не перекручена.", "elastic-direct"),
+  string: lesson("string", "Подготовьте отверстия для шнура", "Укрепите выходы на плоской детали пояса. Сделайте петли или установите люверсы до закрытия канала. После сборки пояса проденьте шнур, не прокалывая резинку.", "Шнур свободно скользит, выходы не растягивают ткань.", "drawstring"),
+  blind: lesson("blind", "Выполните потайную подшивку", "Примерьте брюки с обувью, разметьте низ на каждой ноге. Обработайте срез, заутюжьте припуск и закрепите его потайными стежками.", "С лица почти не видно проколов; обе штанины нужной длины.", "blind-hem"),
+  topHem: lesson("topHem", "Подшейте низ машинной строчкой", "После примерки выровняйте длину. Подверните припуск в два сгиба, уравнивая внутренние и наружные швы. Прострочите близко к внутреннему сгибу.", "Строчка параллельна низу, толщина на швах не даёт пропусков.", "double-hem"),
+  turnup: lesson("turnup", "Сформируйте отвороты", "Проверьте, что выкройка оставляет запас на высоту отворота. Обработайте низ, затем заутюжьте отвороты по разметке и закрепите их в местах пересечения швов.", "Отвороты одинаковой высоты и не выворачиваются при движении.", "double-hem"),
+  ankle: lesson("ankle", "Притачайте манжеты штанин", "Стачайте манжеты в кольца и сложите вдоль. Уравняйте метки на манжете и штанине. Притачайте эластичной строчкой.", "Стопа проходит, обе манжеты возвращаются к одинаковому размеру.", "knit-cuff"),
+  vestBody: lesson("vestBody", "Соберите верх жилета", "Укрепите полочки, стачайте вытачки и средний шов спинки по лекалам. Соедините плечи и уточните боковые срезы на примерке. Для закрытой сборки оставьте бока открытыми до выворачивания, если так устроена выкройка.", "Борта перекрываются на заданную величину, проймы сидят гладко.", "double-dart"),
+  vestWelt: lesson("vestWelt", "Выполните карманы на полочках жилета", "Обработайте прорезные карманы по выбранному узлу, пока полочки плоские. До прорезания перепроверьте симметрию. Зафиксируйте мешковины только в предусмотренных местах.", "Входы горизонтальны и не деформируют полочки.", "single-welt"),
+  vestPatch: lesson("vestPatch", "Нашейте карманы для рабочего жилета", "Разметьте положение на открытых полочках. Обработайте входы и края карманов, приметайте и настрочите, укрепив углы.", "Парные карманы расположены одинаково и не отходят у входов.", "patch"),
+  vestLining: lesson("vestLining", "Обтачайте жилет подкладкой", "Соберите подкладку, соедините её с подбортами, если они выкроены. Стачайте с верхом края бортов, горловину, низ и проймы в порядке по лекалам. Через оставленный участок выверните, закройте бока и отверстие.", "Подкладка нигде не тянет, проймы не выворачиваются, уголки расправлены.", "bagged"),
+  vestFacing: lesson("vestFacing", "Закройте борта и горловину обтачками", "Соберите подборта и обтачку горловины, обработайте их внешний край. Притачайте лицом к лицу, подрежьте припуски на поворотах, отверните внутрь и закрепите у плечевых швов.", "Борта плоские, внутренние детали не видны с лица.", "neck-facing"),
+  vestArmholes: lesson("vestArmholes", "Обработайте проймы жилета", "Закройте боковые швы. Окантуйте каждую пройму косой бейкой, сохраняя исходную длину. Если в комплекте есть подкройные обтачки, соедините их и обтачайте проймы по выкройке.", "Вырезы сохраняют форму, окантовка одинаковой ширины.", "bound-neck"),
+  vestEdges: lesson("vestEdges", "Окантуйте срезы жилета", "Стачайте бока. Косой бейкой последовательно закройте проймы и наружный контур. На углах сформируйте аккуратные сгибы, на дугах придайте бейке форму перед притачиванием.", "Бейка одинаковой ширины и не тянет по контуру.", "bound-neck"),
+  tiePanels: lesson("tiePanels", "Соедините секции галстука по косой", "Сверьте долевую и последовательность секций — широкий конец, середина, узкий конец. Стачайте секции лицом к лицу по меткам, разутюжьте припуски без вытягивания косых срезов.", "Полоса прямая, переходы между секциями без ступенек.", "plain"),
+  tieTips: lesson("tieTips", "Чисто обработайте концы галстука", "Притачайте подкладку к концам по лекалам. Подрежьте углы, выверните, сформируйте уголки утюгом через проутюжильник.", "Оба уголка лежат плоско, подкладка не видна с лица.", "neck-facing"),
+  tieSelf: lesson("tieSelf", "Обтачайте концы основной тканью", "Используйте соответствующие детали кроя для обтачивания. После строчки подрежьте лишний объём углов, выверните и проверьте, что переходы к боковым сгибам согласованы.", "Обтачка не выступает, углы не толще остальной детали.", "neck-facing"),
+  tieClose: lesson("tieClose", "Вложите прокладку и закройте спинку галстука", "Приутюжьте боковые сгибы по форме, уложите прокладку внутрь, совместите края по центру спинки. Соедините сгибы ручным потайным швом, сохраняя свободу нити. При необходимости добавьте держатель узкого конца.", "Стежки не видны с лица, галстук висит без перекоса.", "blind-hem"),
+  bowSew: lesson("bowSew", "Обтачайте бабочку по контуру", "Укрепите одну сторону по лекалам. Соберите обе части лицом к лицу, строчите по контуру, оставив отверстие на прямом участке шейной полосы или по инструкции выкройки.", "Повороты и ширина полосы симметричны, оставлен доступ для выворачивания.", "plain"),
+  bowTurn: lesson("bowTurn", "Выверните и выправьте края", "Подрежьте припуски на выпуклостях и надсеките вогнутые участки, сохраняя стежки. Выверните через оставленное отверстие, расправьте и приутюжьте края. Отверстие зашейте вручную.", "Углы не стянуты, края одинаковой формы.", "blind-hem"),
+  bowAdjust: lesson("bowAdjust", "Соберите регулируемую застёжку", "Проденьте шейные полосы через регулятор и застёжку по схеме фурнитуры. Проверьте регулировку перед закреплением концов.", "Регулятор двигается, лента не перекручена."),
+  bowFixed: lesson("bowFixed", "Проверьте длину самовяза", "Положите бабочку ровно и проверьте длину на примерке. Завяжите пробный узел, затем приутюжьте изделие после окончательной подгонки.", "Узел удобно завязывается, лопасти получаются одинаковыми."),
+  preBow: lesson("preBow", "Сформируйте готовый бант", "Стачайте прямоугольную деталь банта с отверстием, выверните и закройте отверстие. Сложите бант в центре симметричными складками. Оберните центральной перемычкой и закрепите её сзади.", "Складки одинаковы, крепление перемычки скрыто."),
+};
+
+const option = (id, label, step, hint) => ({ id, label, step, hint });
+const choice = (id, label, options) => ({ id, label, options });
+const none = option("none", "Без этого узла", null);
+const chestPocket = choice("chest", "Нагрудный карман", [
+  option("patch", "Накладной", "chest", "Проверьте наличие детали кармана и меток на полочке."),
+  none,
+]);
+const backShape = choice("back", "Форма спинки", [
+  option("fold", "Складка под кокеткой", "backPleat"),
+  option("darts", "Вытачки по лекалам", "backDarts"),
+  option("flat", "Гладкая спинка", null),
+]);
+const sleeveMethod = choice("insertion", "Соединение рукава", [
+  option("flat", "В открытую пройму", "openSleeves"),
+  option("round", "В закрытую пройму", "setSleeves", "Подходит, если выкройка предусматривает посадку оката."),
+]);
+const rearPockets = (preferred = "welt") => choice("rear", "Задние карманы",
+  [option("welt", "Прорезные в рамку", "rearWelt", "Нужны обтачки и мешковины."), option("patch", "Накладные", "rearPatch"), none]
+    .sort((a, b) => Number(b.id === preferred) - Number(a.id === preferred)));
+const lowerPockets = choice("side", "Карманы", [
+  option("seam", "В боковых швах", "inseamPocket", "Нужны парные мешковины."),
+  option("plain", "Без карманов", "sidePants"),
+]);
+const pantHem = (preferred = "blind") => choice("hem", "Низ брюк", [
+  option("blind", "Потайная подшивка", "blind"),
+  option("stitch", "Машинная подгибка", "topHem"),
+  option("turnup", "С отворотами", "turnup", "Сверьте запас по длине на лекалах."),
+].sort((a, b) => Number(b.id === preferred) - Number(a.id === preferred)));
+const hardware = choice("fastener", "Застёжка", [option("buttons", "Петли и пуговицы", "buttons"), option("snaps", "Кнопки", "snaps")]);
+const hoodPocket = choice("front", "Передний карман", [option("kangaroo", "Кенгуру", "kangaroo"), none]);
+const weltOrNone = choice("pocket", "Карманы полочек", [option("welt", "Прорезные с листочкой", "vestWelt"), none]);
+const knitLower = choice("finish", "Нижний край", [
+  option("band", "Притачная планка", "bandHem", "Нужна полоса рибаны или другой эластичной ткани."),
+  option("hem", "Эластичная подгибка", "knitBodyHem"),
+]);
+
+const menswear = [
+  {
+    id: "dress-shirt", group: "shirts", family: "shirt", art: "dress",
+    name: "Классическая сорочка", aliases: "классическая рубашка; мужская сорочка; офисная рубашка; длинный рукав",
+    desc: "Рубашка на пуговицах с кокеткой, воротником на стойке и манжетами.",
+    pieces: "Парные полочки и рукава, спинка, кокетки, воротник, стойки, манжеты, детали разрезов.",
+    options: [chestPocket, backShape, sleeveMethod],
+    sequence: ["mark", "reinforce", "frontBand", "@chest", "@back", "yoke", "sleeveOpening", "@insertion", "cuffs", "collar", "shirtHem", "buttons"],
+    sources: ["shirt", "ru"],
+  },
+  {
+    id: "short-shirt", group: "shirts", family: "shirt", art: "shortShirt",
+    name: "Рубашка с коротким рукавом", aliases: "летняя сорочка; рубашка короткий рукав; летняя рубашка",
+    desc: "Лёгкая сорочка на пуговицах с короткими рукавами и открытыми запястьями.",
+    pieces: "Две полочки, спинка, кокетки, короткие рукава, воротник и стойки.",
+    options: [chestPocket, backShape, choice("collar", "Горловина", [option("collar", "Воротник на стойке", "collar"), option("stand", "Стойка без отлёта", "stand")])],
+    sequence: ["mark", "reinforce", "frontBand", "@chest", "@back", "yoke", "openSleeves", "sleeveHem", "@collar", "shirtHem", "buttons"],
+    sources: ["shirt", "ru"],
+  },
+  {
+    id: "band-shirt", group: "shirts", family: "shirt", art: "bandShirt",
+    name: "Рубашка с воротником-стойкой", aliases: "мандарин; воротник стойка; рубашка со стойкой; банд коллар",
+    desc: "Сорочка с узкой стойкой без отложных концов. Рукав заканчивается манжетой.",
+    pieces: "Полочки, спинка и кокетки, длинные рукава, две детали стойки, манжеты и планки разрезов.",
+    options: [chestPocket, backShape, sleeveMethod],
+    sequence: ["mark", "reinforce", "frontBand", "@chest", "@back", "yoke", "sleeveOpening", "@insertion", "cuffs", "stand", "shirtHem", "buttons"],
+    sources: ["shirt", "ru"],
+  },
+  {
+    id: "overshirt", group: "shirts", family: "shirt", art: "overshirt",
+    name: "Верхняя рубашка", aliases: "оверсайз рубашка; овершёрт; овершерт; рубашка куртка; рабочая рубашка",
+    desc: "Свободная рубашка из плотной ткани с увеличенными карманами и застёжкой по всей длине.",
+    pieces: "Полочки, спинка, кокетка, рукава, детали воротника и манжет; карманы и клапаны по модели.",
+    options: [choice("chest", "Карманы", [option("flaps", "Накладные с клапанами", "chestFlap"), option("patch", "Открытый накладной", "chest"), none]), hardware],
+    sequence: ["mark", "reinforce", "frontBand", "@chest", "yoke", "sleeveOpening", "setSleeves", "cuffs", "collar", "shirtHem", "@fastener"],
+    sources: ["shirt", "ru"],
+  },
+  {
+    id: "polo", group: "shirts", family: "knit", art: "polo",
+    name: "Трикотажное поло", aliases: "рубашка поло; тенниска; футболка с воротником",
+    desc: "Трикотажный верх с отложным воротником и короткой застёжкой, которая заканчивается на груди.",
+    pieces: "Цельный перед, спинка, короткие рукава, воротник и детали короткой планки.",
+    options: [hardware],
+    sequence: ["mark", "knitTest", "poloPlacket", "poloCollar", "openSleeves", "knitHem", "@fastener"],
+    sources: ["polo", "tee"],
+  },
+  {
+    id: "henley", group: "shirts", family: "knit", art: "henley",
+    name: "Хенли с короткой планкой", aliases: "henley; футболка на пуговицах; лонгслив с планкой; хэнли",
+    desc: "Трикотажный верх с круглой горловиной и короткой застёжкой без отложного воротника.",
+    pieces: "Цельный перед, спинка, пара рукавов, бейка и детали планки.",
+    options: [hardware],
+    sequence: ["mark", "knitTest", "henleyPlacket", "henleyNeck", "openSleeves", "knitHem", "@fastener"],
+    sources: ["polo", "tee"],
+  },
+  {
+    id: "tee", group: "knits", family: "knit", art: "tee",
+    name: "Футболка с втачным рукавом", aliases: "футболка; тишерт; майка с рукавом; трикотаж короткий рукав",
+    desc: "Базовая футболка с отдельным рукавом и эластичной бейкой горловины.",
+    pieces: "Перед, спинка, два коротких рукава и полоса для горловины.",
+    options: [sleeveMethod],
+    sequence: ["mark", "knitTest", "shoulder", "@insertion", "neckband", "knitHem"],
+    sources: ["tee", "training"],
+  },
+  {
+    id: "raglan-tee", group: "knits", family: "knit", art: "raglan",
+    name: "Лонгслив реглан", aliases: "футболка реглан; лонгслив; реглан; спортивная футболка",
+    desc: "Трикотажный верх с диагональными швами от горловины к проймам.",
+    pieces: "Перед и спинка с диагональными срезами, два рукава реглан, полоса горловины.",
+    options: [choice("cuff", "Низ рукавов", [option("hem", "Эластичная подгибка", null), option("cuff", "Притачные манжеты", "knitCuffs")])],
+    sequence: ["mark", "knitTest", "raglan", "neckband", "@cuff", { if: ["cuff", "hem"], yes: "knitHem", no: "knitBodyHem" }],
+    sources: ["raglan", "tee"],
+  },
+  {
+    id: "sweatshirt", group: "knits", family: "knit", art: "sweatshirt",
+    name: "Свитшот", aliases: "толстовка без капюшона; кофта; свитшот круглая горловина",
+    desc: "Тёплый трикотажный верх с круглым вырезом и манжетами из рибаны.",
+    pieces: "Перед, спинка, рукава, горловина, манжеты и полоса низа по модели.",
+    options: [knitLower],
+    sequence: ["mark", "knitTest", "shoulder", "openSleeves", "neckband", "knitCuffs", "@finish"],
+    sources: ["tee", "training"],
+  },
+  {
+    id: "hoodie", group: "knits", family: "hoodie", art: "hoodie",
+    name: "Худи через голову", aliases: "худи; толстовка с капюшоном; худи кенгуру; анорак трикотажный без молнии",
+    desc: "Свободная толстовка с капюшоном, которую надевают через голову.",
+    pieces: "Цельный перед, спинка, два рукава, капюшон, манжеты; карман-кенгуру по модели.",
+    options: [hoodPocket, knitLower],
+    sequence: ["mark", "knitTest", "@front", "shoulder", "openSleeves", "hood", "knitCuffs", "@finish"],
+    sources: ["hood", "tee"],
+  },
+  {
+    id: "zip-hoodie", group: "knits", family: "hoodie", art: "zipHoodie",
+    name: "Толстовка на молнии", aliases: "худи молния; зип худи; кофта на молнии; зипка",
+    desc: "Толстовка с разъёмной молнией и капюшоном. Перед состоит из двух полочек.",
+    pieces: "Две полочки, спинка, рукава, капюшон, манжеты, открытая планка низа, разъёмная молния.",
+    options: [hoodPocket, knitLower],
+    sequence: ["mark", "knitTest", "@front", "shoulder", "openSleeves", "hood", "knitCuffs", "@finish", "jacketZip"],
+    sources: ["hood", "zip"],
+  },
+  {
+    id: "tailored", group: "trousers", family: "trousers", art: "tailored",
+    name: "Классические брюки", aliases: "костюмные брюки; брюки со стрелками; мужские брюки; брюки",
+    desc: "Брюки на притачном поясе с гульфиком, боковыми карманами и возможными стрелками.",
+    pieces: "Две передние и две задние половинки, пояс, гульфик и откосок; бочки и мешковины.",
+    options: [rearPockets(), pantHem(), choice("loops", "Шлёвки", [option("yes", "Со шлёвками", "loops"), none])],
+    sequence: ["mark", "reinforce", "dartsPants", "slant", "@rear", "fly", "sidePants", "legs", "trouserWaist", "@loops", "@hem"],
+    sources: ["pantsRu", "chinos"],
+  },
+  {
+    id: "chinos", group: "trousers", family: "trousers", art: "chinos",
+    name: "Брюки чинос", aliases: "чиносы; chinos; брюки хлопковые; повседневные брюки",
+    desc: "Повседневные брюки без обязательных стрелок. Характерны косые передние карманы и шлёвки.",
+    pieces: "Половинки брюк, карманы с бочками, пояс, шлёвки, гульфик и молния.",
+    options: [rearPockets(), pantHem("stitch")],
+    sequence: ["mark", "reinforce", "slant", "@rear", "fly", "sidePants", "legs", "trouserWaist", "loops", "@hem"],
+    sources: ["chinos", "pantsRu"],
+  },
+  {
+    id: "jeans", group: "trousers", family: "trousers", art: "jeans",
+    name: "Джинсы", aliases: "деним брюки; джинсовые брюки; пять карманов",
+    desc: "Брюки из денима с задней кокеткой, накладными карманами и видимой отстрочкой.",
+    pieces: "Половинки, две задние кокетки, подзоры и мешковины, задние карманы, пояс, шлёвки, застёжка.",
+    options: [pantHem("stitch")],
+    sequence: ["mark", "backYoke", "rearPatch", "jeanFront", "fly", "sidePants", "legs", "trouserWaist", "loops", "@hem"],
+    sources: ["jeans", "pantsRu"],
+  },
+  {
+    id: "cargo-pants", group: "trousers", family: "trousers", art: "cargoPants",
+    name: "Брюки карго", aliases: "рабочие брюки; брюки с боковыми карманами; карго; штаны карго",
+    desc: "Брюки с вместительными боковыми карманами на уровне бёдер.",
+    pieces: "Передние и задние половинки, пояс, застёжка, мешковины, детали объёмных карманов и клапанов.",
+    options: [rearPockets("patch"), pantHem("stitch")],
+    sequence: ["mark", "slant", "@rear", "fly", "sidePants", "cargo", "legs", "trouserWaist", "loops", "@hem"],
+    sources: ["cargo", "chinos"],
+  },
+  {
+    id: "bermuda", group: "trousers", family: "shorts", art: "shorts",
+    name: "Шорты-бермуды", aliases: "бермуды; шорты чинос; классические шорты; шорты",
+    desc: "Удлинённые шорты с гульфиком и поясом. Низ может быть подшит или оформлен отворотом.",
+    pieces: "Укороченные передние и задние половинки, карманы, гульфик, пояс.",
+    options: [rearPockets("none"), pantHem("stitch")],
+    sequence: ["mark", "slant", "@rear", "fly", "sidePants", "legs", "trouserWaist", "@hem"],
+    sources: ["chinos", "pantsRu"],
+  },
+  {
+    id: "joggers", group: "trousers", family: "trousers", art: "joggers",
+    name: "Джоггеры", aliases: "спортивные штаны; трикотажные брюки; спортивные брюки; штаны на манжетах",
+    desc: "Трикотажные брюки на резинке, обычно с манжетами по низу.",
+    pieces: "Передние и задние половинки или цельные детали штанин, пояс, резинка, манжеты по модели.",
+    options: [lowerPockets, choice("cord", "Пояс", [option("elastic", "Резинка", null), option("string", "Резинка и шнур", "string")]),
+      choice("ankle", "Низ штанин", [option("rib", "Трикотажные манжеты", "ankle"), option("hem", "Эластичная подгибка", "knitBodyHem")])],
+    sequence: ["mark", "knitTest", "@side", "elasticLegs", "@cord", "elastic", "@ankle"],
+    sources: ["training", "tee", "chinos"],
+  },
+  {
+    id: "lounge-pants", group: "trousers", family: "trousers", art: "lounge",
+    name: "Домашние брюки на резинке", aliases: "пижамные брюки; пижама штаны; домашние штаны; брюки без гульфика",
+    desc: "Свободные брюки без гульфика, с простым поясом и обработанным низом.",
+    pieces: "Передние и задние половинки или цельные штанины, резинка, детали пояса и карманов по модели.",
+    options: [lowerPockets, choice("waist", "Обработка пояса", [option("inside", "Резинка в кулиске", "elastic"), option("direct", "Открытая резинка", "elasticOpen")])],
+    sequence: ["mark", "@side", "elasticLegs", "@waist", "topHem"],
+    sources: ["training", "pantsRu"],
+  },
+  {
+    id: "suit-vest", group: "vests", family: "vest", art: "vest",
+    name: "Костюмный жилет", aliases: "классический жилет; костюмная жилетка; мужской жилет; жилет",
+    desc: "Приталенный жилет на подкладке, с V-образным вырезом и застёжкой на пуговицы.",
+    pieces: "Две полочки, спинка, детали подкладки и подбортов; листочки и мешковины при наличии карманов.",
+    options: [weltOrNone],
+    sequence: ["mark", "reinforce", "@pocket", "vestBody", "vestLining", "buttons"],
+    sources: ["vest", "ru"],
+  },
+  {
+    id: "work-vest", group: "vests", family: "vest", art: "workVest",
+    name: "Рабочий жилет без подкладки", aliases: "рабочая жилетка; жилет накладные карманы; жилет без подкладки; утилитарный жилет",
+    desc: "Свободный жилет с накладными карманами и чистой обработкой открытых срезов.",
+    pieces: "Полочки, спинка, детали карманов; косая бейка или комплект обтачек.",
+    options: [choice("edge", "Оформление открытых краёв", [option("facing", "Подборта, обтачка и бейка пройм", "vestFacing"),
+      option("binding", "Окантовка по всему контуру", "vestEdges")]), hardware],
+    sequence: ["mark", "vestPatch", "vestBody", "@edge", { if: ["edge", "facing"], yes: "vestArmholes" },
+      { if: ["edge", "facing"], yes: "shirtHem" }, "@fastener"],
+    sources: ["vest", "training"],
+  },
+  {
+    id: "necktie", group: "accessories", family: "tie", art: "tie",
+    name: "Классический галстук", aliases: "галстук; галстук длинный; шейный галстук; узкий галстук",
+    desc: "Галстук из деталей по косой с внутренней прокладкой и закрытым ручным швом.",
+    pieces: "Широкая, средняя и узкая секции, внутренняя прокладка, детали для обработки двух концов.",
+    options: [choice("tips", "Обработка концов", [option("lining", "Подкладочной тканью", "tieTips"), option("self", "Основной тканью", "tieSelf")])],
+    sequence: ["mark", "tiePanels", "@tips", "tieClose"],
+    sources: ["tie"],
+  },
+  {
+    id: "self-bow", group: "accessories", family: "bow", art: "selfBow",
+    name: "Бабочка-самовяз", aliases: "галстук бабочка; самовяз; бабочка самовяз; bow tie",
+    desc: "Бабочка, которую завязывают вручную. Может быть цельной или с регулировкой длины.",
+    pieces: "Зеркальные детали лопастей с шейными полосами, прокладка, регулятор по модели.",
+    options: [choice("strap", "Шейная полоса", [option("fixed", "Цельная по мерке", "bowFixed"), option("adjust", "С регулятором", "bowAdjust")])],
+    sequence: ["mark", "bowSew", "bowTurn", "@strap"],
+    sources: ["bow"],
+  },
+  {
+    id: "pre-bow", group: "accessories", family: "bow", art: "preBow",
+    name: "Готовая бабочка на застёжке", aliases: "бабочка на резинке; готовый бант; бабочка на застежке; бабочка с застежкой",
+    desc: "Сформированный бант на регулируемой полосе. Завязывать узел при надевании не нужно.",
+    pieces: "Прямоугольник банта, центральная перемычка, полоска или готовая лента на шею, застёжка.",
+    options: [],
+    sequence: ["mark", "preBow", "bowAdjust"],
+    sources: ["prebow"],
+  },
+];
+
+function assembleSteps(garment, options) {
+  return garment.sequence.map(entry => {
+    if (typeof entry !== "string") {
+      const [group, value] = entry.if;
+      return options[group] === value ? entry.yes : entry.no;
+    }
+    if (!entry.startsWith("@")) return entry;
+    const group = garment.options.find(item => item.id === entry.slice(1));
+    return group.options.find(item => item.id === options[group.id])?.step;
+  }).filter(Boolean).map(id => operations[id]);
+}
+
+// Reference outlines of separate fabric pieces. The classifier sees their shape, not labels or fabric colour.
+const cutOutlines = {
+  leg: [[7,4],[33,2],[34,19],[38,27],[47,32],[35,37],[32,50],[30,96],[7,96],[4,50],[4,21]],
+  backLeg: [[5,8],[34,2],[35,21],[41,30],[54,35],[42,40],[35,58],[32,98],[7,98],[5,65],[2,34]],
+  shortLeg: [[7,4],[38,2],[38,15],[41,23],[52,30],[44,34],[39,42],[41,55],[5,56],[4,27]],
+  shortBack: [[6,9],[39,2],[41,19],[45,27],[57,33],[46,38],[42,53],[42,59],[4,60],[2,33]],
+  sleeve: [[7,31],[15,17],[24,5],[34,2],[45,6],[56,20],[62,29],[55,44],[48,94],[22,94],[16,52]],
+  shortSleeve: [[5,29],[13,16],[22,6],[32,2],[43,5],[51,13],[60,26],[69,32],[64,48],[9,48]],
+  front: [[29,3],[47,9],[48,94],[8,96],[8,43],[15,39],[21,31],[22,20],[17,11]],
+  back: [[12,11],[29,4],[35,11],[46,14],[54,11],[60,4],[77,11],[72,23],[74,34],[82,41],[84,94],[5,94],[6,42],[14,34],[16,22]],
+  knit: [[13,11],[29,4],[35,15],[44,20],[54,20],[64,15],[70,4],[87,11],[80,25],[82,35],[90,42],[91,89],[8,89],[9,42],[17,33],[18,23]],
+  vest: [[31,5],[47,5],[40,23],[36,36],[42,49],[42,72],[35,79],[28,70],[9,72],[11,35],[16,31],[22,20],[22,7]],
+  hood: [[7,29],[14,16],[26,7],[43,4],[58,7],[69,17],[73,27],[69,47],[61,64],[68,76],[40,85],[22,72],[12,56]],
+  tie: [[2,25],[19,12],[39,17],[112,23],[130,18],[140,27],[129,36],[111,31],[39,37],[19,44]],
+  tieBlade: [[2,28],[23,7],[46,14],[106,24],[117,26],[117,33],[105,35],[46,45],[23,50]],
+  bow: [[3,7],[13,4],[25,8],[38,17],[61,17],[74,8],[87,4],[97,7],[97,39],[87,42],[74,38],[61,29],[38,29],[25,38],[13,42],[3,39]],
+  bowHalf: [[4,7],[15,4],[27,8],[37,16],[99,16],[99,27],[37,27],[27,35],[15,39],[4,36]],
+  strip: [[2,2],[94,2],[94,17],[2,17]],
+  pocket: [[3,3],[39,3],[39,32],[22,45],[3,32]],
+};
+
+const sampleLayouts = {
+  shirt: [["front",14,16,1.03],["front",129,16,-1.03],["back",140,14,.98],["sleeve",19,132,.78],["sleeve",123,132,-.78],["strip",157,147,.67],["pocket",230,150,.75]],
+  trousers: [["leg",14,18,1.3],["leg",148,18,-1.3],["backLeg",161,18,1.2],["backLeg",304,18,-1.2],["strip",107,164,1.05],["pocket",250,159,.75]],
+  vest: [["vest",27,32,1.45],["vest",174,32,-1.45],["back",183,22,1.18],["strip",42,161,.75]],
+  tie: [["tieBlade",31,9,1.5],["tie",24,98,1.82],["strip",111,187,1.36]],
+  bow: [["bow",33,42,1.14],["bow",165,92,1.21],["strip",105,172,1.26]],
+  shorts: [["shortLeg",26,30,1.03],["shortLeg",153,30,-1.03],["shortBack",167,31,1.03],["shortBack",297,31,-1.03],["strip",51,144,.89],["pocket",184,137,1]],
+  knit: [["knit",15,19,1.18],["knit",139,19,1.18],["shortSleeve",15,139,.94],["shortSleeve",170,138,-.94],["strip",178,162,1.12]],
+  hoodie: [["knit",17,15,.95],["knit",107,15,.95],["hood",206,15,1.2],["sleeve",29,108,.92],["sleeve",158,108,-.92],["pocket",195,136,.86],["strip",239,158,.68]],
+};
+
+function cutPolygon(context, coordinates, x = 0, y = 0, scale = 1) {
+  context.beginPath();
+  for (const [px, py] of coordinates) context.lineTo(x + scale * px, y + Math.abs(scale) * py);
+  context.closePath();
+}
+
+function drawCutSample(context, family) {
+  context.fillStyle = "#e9d8bd";
+  context.fillRect(0, 0, 320, 220);
+  context.strokeStyle = "#a2876339";
+  for (let y = 15; y < 220; y += 14) {
+    context.beginPath();
+    context.moveTo(0, y);
+    context.bezierCurveTo(104, y - 5, 216, y + 8, 320, y);
+    context.stroke();
+  }
+  for (const [kind, x, y, scale] of sampleLayouts[family]) {
+    context.save();
+    context.shadowColor = "#49372963";
+    context.shadowBlur = 3;
+    context.shadowOffsetY = 2;
+    cutPolygon(context, cutOutlines[kind], x, y, scale);
+    context.fillStyle = family === "tie" || family === "bow" ? "#8f4b46" : "#54716d";
+    context.fill();
+    context.shadowBlur = 0;
+    context.shadowOffsetY = 0;
+    context.clip();
+    context.fillStyle = "#f4e3bb36";
+    for (let line = 2; line < 320; line += 5) context.fillRect(line, 0, 1, 220);
+    context.restore();
+  }
+}
+
+function colorDistance(data, offset, reference) {
+  const dr = data[offset] - reference[0];
+  const dg = data[offset + 1] - reference[1];
+  const db = data[offset + 2] - reference[2];
+  const light = (dr + dg + db) / 3;
+  return Math.hypot(.83 * light, .58 * (dr - dg), .53 * (db - dg));
+}
+
+function median(numbers) {
+  const ordered = [...numbers].sort((a, b) => a - b);
+  return ordered[Math.floor(ordered.length / 2)];
+}
+
+function backgroundMask({ data, width, height }, anchor) {
+  const border = [];
+  for (let line = 0; line < 2; line++) {
+    const pad = 2 + line * 3;
+    for (let x = pad; x < width - pad; x += 3) {
+      border.push((pad * width + x) * 4, ((height - 1 - pad) * width + x) * 4);
+    }
+    for (let y = pad; y < height - pad; y += 3) {
+      border.push((y * width + pad) * 4, (y * width + width - 1 - pad) * 4);
+    }
+  }
+  let samples = border;
+  if (anchor) {
+    samples = [];
+    for (let y = Math.max(0, anchor.y - 5); y <= Math.min(height - 1, anchor.y + 5); y++) {
+      for (let x = Math.max(0, anchor.x - 5); x <= Math.min(width - 1, anchor.x + 5); x++) samples.push((y * width + x) * 4);
+    }
+  }
+  const background = [0, 1, 2].map(channel => median(samples.map(offset => data[offset + channel])));
+  const distances = samples.map(offset => colorDistance(data, offset, background));
+  const middle = median(distances);
+  const deviation = median(distances.map(distance => Math.abs(distance - middle)));
+  const threshold = Math.min(57, Math.max(19, middle + 4 * deviation + 12));
+  const raw = new Uint8Array(width * height);
+  for (let i = 0; i < raw.length; i++) raw[i] = data[4 * i + 3] > 30 && colorDistance(data, 4 * i, background) > threshold;
+  const mask = new Uint8Array(raw.length);
+  for (let y = 1; y < height - 1; y++) {
+    for (let x = 1; x < width - 1; x++) {
+      const i = y * width + x;
+      const neighbours = raw[i - width - 1] + raw[i - width] + raw[i - width + 1] + raw[i - 1]
+        + raw[i] + raw[i + 1] + raw[i + width - 1] + raw[i + width] + raw[i + width + 1];
+      mask[i] = neighbours >= 5;
+    }
+  }
+  return mask;
+}
+
+function connectedPieces(mask, width, height) {
+  const pieces = [];
+  const queue = new Int32Array(mask.length);
+  const minArea = Math.max(26, Math.round(width * height * .0011));
+  for (let i = 0; i < mask.length; i++) {
+    if (!mask[i]) continue;
+    let tail = 1;
+    let left = width, right = 0, top = height, bottom = 0;
+    mask[i] = 0;
+    queue[0] = i;
+    for (let head = 0; head < tail; head++) {
+      const point = queue[head];
+      const x = point % width;
+      const y = Math.floor(point / width);
+      left = Math.min(left, x); right = Math.max(right, x);
+      top = Math.min(top, y); bottom = Math.max(bottom, y);
+      for (const next of [point - width, point + width, point - 1, point + 1]) {
+        if (mask[next]) {
+          mask[next] = 0;
+          queue[tail++] = next;
+        }
+      }
+    }
+    if (tail < minArea || left <= 1 || top <= 1 || right >= width - 2 || bottom >= height - 2) continue;
+    if (tail > width * height * .57 || (right - left) < 3 || (bottom - top) < 3) continue;
+    const points = Array.from(queue.subarray(0, tail), point => [point % width, Math.floor(point / width)]);
+    pieces.push({ points, area: tail, bounds: [left, top, right, bottom] });
+  }
+  return pieces.sort((a, b) => b.area - a.area).slice(0, 20);
+}
+
+const shapeGrid = 18;
+
+function shapeProfile(points) {
+  const n = points.length;
+  let mx = 0, my = 0, xx = 0, xy = 0, yy = 0;
+  for (const [x, y] of points) {
+    mx += x; my += y;
+    xx += x * x; xy += x * y; yy += y * y;
+  }
+  mx /= n; my /= n;
+  const radians = .5 * Math.atan2(2 * (xy / n - mx * my), xx / n - mx * mx - yy / n + my * my);
+  const cos = Math.cos(radians);
+  const sin = Math.sin(radians);
+  let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity;
+  const rotated = points.map(([x, y]) => {
+    const u = (x - mx) * cos + (y - my) * sin;
+    const v = (y - my) * cos - (x - mx) * sin;
+    left = Math.min(left, u); right = Math.max(right, u);
+    top = Math.min(top, v); bottom = Math.max(bottom, v);
+    return [u, v];
+  });
+  const length = right - left + 1;
+  const breadth = bottom - top + 1;
+  const cells = new Float32Array(shapeGrid * shapeGrid);
+  const weight = shapeGrid * shapeGrid / (length * breadth);
+  for (const [u, v] of rotated) {
+    const x = Math.floor((u - left) / length * shapeGrid);
+    const y = Math.floor((v - top) / breadth * shapeGrid);
+    cells[y * shapeGrid + x] += weight;
+  }
+  return { cells, aspect: length / breadth };
+}
+
+function polygonPoints(outline) {
+  const width = Math.max(...outline.map(point => point[0]));
+  const height = Math.max(...outline.map(point => point[1]));
+  const points = [];
+  for (let y = 1; y < height; y++) {
+    for (let x = 1; x < width; x++) {
+      let inside = false;
+      for (let i = 0, j = outline.length - 1; i < outline.length; j = i++) {
+        const [ax, ay] = outline[i];
+        const [bx, by] = outline[j];
+        if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside;
+      }
+      if (inside) points.push([x, y]);
+    }
+  }
+  return points;
+}
+
+let cutProfiles;
+
+function compareProfiles(a, b) {
+  let best = 0;
+  const sizePenalty = Math.exp(-.63 * Math.abs(Math.log(a.aspect / b.aspect)));
+  for (const transpose of a.aspect < 1.33 && b.aspect < 1.33 ? [false, true] : [false]) {
+    for (const flipX of [false, true]) {
+      for (const flipY of [false, true]) {
+        let overlap = 0;
+        let union = 0;
+        for (let y = 0; y < shapeGrid; y++) {
+          for (let x = 0; x < shapeGrid; x++) {
+            const u = flipX ? shapeGrid - x - 1 : x;
+            const v = flipY ? shapeGrid - y - 1 : y;
+            const actual = Math.min(1, a.cells[y * shapeGrid + x]);
+            const expected = Math.min(1, b.cells[transpose ? u * shapeGrid + v : v * shapeGrid + u]);
+            overlap += Math.min(actual, expected);
+            union += Math.max(actual, expected);
+          }
+        }
+        best = Math.max(best, union ? overlap / union : 0);
+      }
+    }
+  }
+  return best * sizePenalty;
+}
+
+function groupEvidence(pieces, names) {
+  const matches = pieces.map(piece => {
+    const compatible = piece.matches.filter(([name]) => names.includes(name));
+    const own = compatible[0]?.[1] ?? 0;
+    const first = piece.matches[0]?.[1] ?? 0;
+    return own >= .60 && first - own <= .08 ? Math.max(0, own - .58) * (names.includes(piece.matches[0][0]) ? 1 : .53) : 0;
+  }).sort((a, b) => b - a);
+  return { best: matches[0] ?? 0, pair: (matches[0] ?? 0) * .55 + (matches[1] ?? 0) * .75,
+    count: matches.filter(value => value >= .14).length };
+}
+
+function identifyCut(image, anchor) {
+  const { width, height } = image;
+  if (width < 30 || height < 30) return { pieces: [], candidates: [] };
+  cutProfiles ??= Object.entries(cutOutlines).map(([name, outline]) => [name, shapeProfile(polygonPoints(outline))]);
+  const pieces = connectedPieces(backgroundMask(image, anchor), width, height);
+  for (const piece of pieces) {
+    const profile = shapeProfile(piece.points);
+    piece.matches = cutProfiles.map(([name, reference]) => [name, compareProfiles(profile, reference)])
+      .sort((a, b) => b[1] - a[1]);
+  }
+  const main = pieces.filter(piece => piece.area >= (pieces[0]?.area ?? 1) * .13);
+  const legs = groupEvidence(main, ["leg", "backLeg"]);
+  const shorts = groupEvidence(main, ["shortLeg", "shortBack"]);
+  const longSleeves = groupEvidence(main, ["sleeve"]);
+  const shortSleeves = groupEvidence(main, ["shortSleeve"]);
+  const sleeves = Math.max(longSleeves.pair, shortSleeves.pair);
+  const shirt = groupEvidence(main, ["front"]);
+  const knit = groupEvidence(main, ["knit", "back"]);
+  const vest = groupEvidence(main, ["vest"]);
+  const hood = groupEvidence(main, ["hood"]);
+  const tie = groupEvidence(main, ["tie", "tieBlade"]);
+  const bow = groupEvidence(main, ["bow", "bowHalf"]);
+  const scores = [
+    ["trousers", legs.pair * (legs.count >= 2 ? 1.35 : .65) - sleeves * .12],
+    ["shorts", shorts.pair * (shorts.count >= 2 ? 1.38 : .65) - sleeves * .12],
+    ["shirt", sleeves * .54 + shirt.pair * 1.24 + knit.best * .12 - vest.best * .17],
+    ["knit", sleeves * .67 + knit.pair * 1.02 - shirt.pair * .28 - hood.best * .25],
+    ["hoodie", sleeves * .46 + knit.best * .45 + hood.best * (hood.count ? 1.57 : .2)],
+    ["vest", vest.pair * (vest.count >= 2 ? 1.5 : .53) + knit.best * .16 - sleeves * .37],
+    ["tie", tie.best * 1.94 + Math.max(0, tie.pair - tie.best * .55) * .55 - knit.best * .56],
+    ["bow", bow.best * 1.74 + Math.max(0, bow.pair - bow.best * .55) * .52 - knit.best * .55],
+  ];
+  const candidates = scores.filter(([, score]) => score > .255)
+    .sort((a, b) => b[1] - a[1]).slice(0, 3).map(([family]) => family);
+  return { pieces: pieces.map(({ bounds, matches }) => ({ bounds, kind: matches[0]?.[0] })), candidates,
+    shortSleeves: shortSleeves.pair > longSleeves.pair + .05 };
+}
+
+const teeOutline = "M 129 36 Q 159 56 191 36 L 230 51 L 262 91 L 229 111 L 211 88 L 211 150 H 109 V 88 L 91 111 L 58 91 L 90 51 Z";
+const longOutline = "M 129 34 Q 159 53 191 34 L 228 49 L 265 134 L 231 145 L 211 97 V 150 H 109 V 97 L 89 145 L 55 134 L 92 49 Z";
+const pantsOutline = "M 112 26 H 208 L 232 150 H 172 L 160 78 L 148 150 H 88 Z";
+const shortsOutline = "M 111 33 H 209 L 231 132 H 174 L 160 99 L 146 132 H 89 Z";
+const vestOutline = "M 113 37 L 139 29 L 160 73 L 181 29 L 207 37 Q 207 69 230 78 L 224 147 L 186 151 L 160 140 L 134 151 L 96 147 L 90 78 Q 113 69 113 37 Z";
+const foldCollar = "M 130 33 Q 160 44 190 33 L 206 43 L 183 66 L 160 49 L 137 66 L 114 43 Z";
+const buttonsLine = "M 155 52 H 166 V 146 H 155 Z M 160 65 V 67 M 160 84 V 86 M 160 103 V 105 M 160 122 V 124 M 160 136 V 138";
+const onePocket = "M 176 77 H 199 V 98 L 187 105 L 176 98 Z";
+const twoPockets = "M 121 77 H 145 V 102 L 133 109 L 121 102 Z M 175 77 H 199 V 102 L 187 109 L 175 102 Z";
+const trouserFront = "M 110 43 H 209 M 128 43 Q 121 63 107 69 M 192 43 Q 199 63 214 69 M 160 44 V 77 M 162 47 H 172 V 66 Q 171 72 163 75";
+const hoodIllustration = "M 128 40 Q 121 17 143 13 Q 161 7 177 13 Q 198 18 192 40 L 160 67 Z M 141 37 Q 160 29 179 37";
+const overlays = {
+  dress: [longOutline, foldCollar + buttonsLine + onePocket + " M 56 134 L 88 125 M 232 125 L 264 134 M 105 145 Q 160 162 215 145"],
+  shortShirt: [teeOutline, foldCollar + buttonsLine + onePocket + " M 65 84 L 93 101 M 227 101 L 255 84"],
+  bandShirt: [longOutline, buttonsLine + " M 131 33 Q 159 44 189 33 L 192 43 Q 158 55 129 43 Z M 55 134 L 87 124 M 233 124 L 265 134"],
+  overshirt: [longOutline, foldCollar + buttonsLine + twoPockets + " M 121 83 H 145 M 175 83 H 199 M 55 134 L 86 122 M 234 122 L 265 134"],
+  polo: [teeOutline, foldCollar + " M 155 54 H 165 V 85 H 155 Z M 160 64 V 66 M 160 74 V 76 M 65 84 L 94 101 M 226 101 L 255 84"],
+  henley: [longOutline, "M 126 36 Q 160 64 194 36 M 129 43 Q 160 65 191 43 M 156 56 H 164 V 88 H 156 Z M 160 65 V 67 M 160 75 V 77"],
+  tee: [teeOutline, "M 126 39 Q 160 70 194 39 M 129 43 Q 160 65 191 43 M 65 84 L 93 101 M 227 101 L 255 84 M 110 143 H 210"],
+  raglan: [longOutline, "M 127 36 L 109 98 M 193 36 L 211 98 M 134 39 Q 160 68 186 39 M 61 128 L 92 139 M 228 139 L 259 128"],
+  sweatshirt: [longOutline, "M 127 37 Q 160 66 193 37 M 109 136 H 211 M 62 122 L 94 134 M 226 134 L 258 122"],
+  hoodie: [longOutline, hoodIllustration + " M 148 51 V 86 M 172 51 V 86 M 139 101 H 181 L 199 131 H 121 Z M 109 139 H 211 M 60 124 L 94 135 M 226 135 L 260 124"],
+  zipHoodie: [longOutline, hoodIllustration + " M 160 65 V 151 M 156 65 V 146 M 164 65 V 146 M 143 95 L 124 126 H 155 M 177 95 L 196 126 H 165 M 109 139 H 211"],
+  tailored: [pantsOutline, trouserFront + " M 126 69 L 117 139 M 194 69 L 203 139 M 89 143 H 149 M 171 143 H 231"],
+  chinos: [pantsOutline, trouserFront + " M 128 27 V 45 M 145 27 V 45 M 175 27 V 45 M 192 27 V 45 M 89 144 H 149 M 171 144 H 231"],
+  jeans: [pantsOutline, "M 110 45 H 209 M 114 46 Q 120 62 142 62 V 45 M 206 46 Q 200 62 178 62 V 45 M 124 46 V 55 H 136 V 46 M 155 46 V 70 Q 161 75 172 71 V 45 M 92 139 H 148 M 172 139 H 228"],
+  cargoPants: [pantsOutline, trouserFront + " M 104 82 H 140 V 119 H 99 Z M 216 82 H 180 V 119 H 221 Z M 104 90 H 140 M 180 90 H 217"],
+  shorts: [shortsOutline, trouserFront + " M 93 118 H 144 M 176 118 H 227 M 91 126 H 147 M 173 126 H 229"],
+  joggers: [pantsOutline, "M 107 46 Q 160 40 213 46 M 111 31 Q 160 26 209 31 M 153 38 Q 140 56 156 60 M 167 38 Q 179 51 164 64 M 93 135 H 149 M 171 135 H 227"],
+  lounge: [pantsOutline, "M 109 47 H 211 M 127 30 V 44 M 140 29 V 44 M 153 29 V 44 M 166 29 V 44 M 179 29 V 44 M 192 29 V 44 M 90 142 H 150 M 170 142 H 230"],
+  vest: [vestOutline, "M 160 74 V 139 M 116 96 H 143 M 177 96 H 204 M 116 101 H 143 M 177 101 H 204 M 156 83 V 85 M 156 99 V 101 M 156 115 V 117 M 156 130 V 132"],
+  workVest: [vestOutline, "M 160 74 V 139 M 111 99 H 146 V 130 H 111 Z M 174 99 H 209 V 130 H 174 Z M 111 105 H 146 M 174 105 H 209"],
+  tie: ["M 149 22 H 171 L 173 51 L 190 130 L 160 158 L 130 130 L 147 51 Z", "M 149 22 L 144 47 L 160 56 L 176 47 L 171 22 M 160 58 L 164 138 M 137 127 L 160 149 L 183 127"],
+  selfBow: ["M 57 59 Q 89 40 132 76 H 188 Q 231 40 263 59 V 118 Q 231 135 188 100 H 132 Q 89 135 57 118 Z", "M 139 81 H 181 M 139 95 H 181 M 66 65 Q 92 53 125 82 M 195 94 Q 227 121 254 112"],
+  preBow: ["M 53 57 Q 90 45 150 77 H 170 Q 230 45 267 57 V 122 Q 230 134 170 102 H 150 Q 90 134 53 122 Z", "M 150 74 H 170 V 104 H 150 Z M 72 69 Q 116 68 150 87 M 170 91 Q 208 109 248 110"],
+};
+
+const garmentPalette = {
+  shirts: ["#f1e2d4", "#cca68f"], knits: ["#e6e9df", "#a9bcad"],
+  trousers: ["#e7e5df", "#a0a9b3"], vests: ["#efe6d5", "#c3ae92"],
+  accessories: ["#eee0e5", "#c3a0b0"],
+};
+
+function drawGarment(canvas, garment) {
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  const [paper, fabric] = garmentPalette[garment.group];
+  const [shape, detail] = overlays[garment.art];
+  context.scale(2, 2);
+  const backdrop = context.createLinearGradient(0, 0, 320, 176);
+  backdrop.addColorStop(0, "#faf3e9");
+  backdrop.addColorStop(1, paper);
+  context.fillStyle = backdrop;
+  context.fillRect(0, 0, 320, 176);
+  context.fillStyle = "#795a4438";
+  for (let x = 9; x < 320; x += 9) {
+    for (let y = 9; y < 176; y += 9) context.fillRect(x, y, .65, .65);
+  }
+  const body = new Path2D(shape);
+  context.fillStyle = fabric;
+  context.strokeStyle = "#624b42";
+  context.lineWidth = 1.65;
+  context.lineJoin = "round";
+  context.save();
+  context.shadowColor = "#30251836";
+  context.shadowBlur = 7;
+  context.shadowOffsetY = 3;
+  context.fill(body);
+  context.restore();
+  context.save();
+  context.clip(body);
+  context.fillStyle = "#ffffff38";
+  for (let y = 0; y < 176; y += 2.5) context.fillRect(0, y, 320, .5);
+  context.restore();
+  context.stroke(body);
+  context.strokeStyle = "#6b4c42";
+  context.lineWidth = 1.22;
+  context.stroke(new Path2D(detail));
+}
+
+const iconPaths = {
+  spool: '<path d="M6 3h12l-2 4H8L6 3Zm2 14h8l2 4H6l2-4ZM8 7v10M16 7v10M8 11l8-3M8 15l8-3M10 17l6-2"/><path d="M16 13c4 0 5 2 4 5"/>',
+  bookmark: '<path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4z"/>',
+  phone: '<rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M10 18.5h4"/>',
+  camera: '<path d="M4 6.5h4l1.5-2h5l1.5 2h4a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V8A1.5 1.5 0 0 1 4 6.5Z"/><circle cx="12" cy="13" r="3.3"/>',
+  gallery: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m3.7 16 4-4 3.2 3.2 4.3-5.3 5.3 6.4"/>',
+  search: '<circle cx="10.5" cy="10.5" r="6.3"/><path d="m15.2 15.2 4.3 4.3"/>',
+  close: '<path d="m6 6 12 12M18 6 6 18"/>',
+  grid: '<rect x="3.5" y="3.5" width="6" height="6" rx="1"/><rect x="14.5" y="3.5" width="6" height="6" rx="1"/><rect x="3.5" y="14.5" width="6" height="6" rx="1"/><rect x="14.5" y="14.5" width="6" height="6" rx="1"/>',
+  seam: '<path d="M5 4v16M19 4v16M12 4v2m0 3v2m0 3v2m0 3v1"/>',
+  pocket: '<path d="M5 4.5h14v11l-7 4-7-4zM5 8h14"/>',
+  zip: '<path d="M6 3v18m12-18v18M10 5h4m-4 3h4m-4 9h4m-4 3h4"/><rect x="10" y="10" width="4" height="5" rx=".7"/>',
+  collar: '<path d="m4 8 3-4c3 2 7 2 10 0l3 4-4 7-4-4-4 4zM12 11v9"/>',
+  sleeve: '<path d="m6 8 3-4h6l3 4 2 11-5 .5-2-8M6 8 4 19l5 .5 2-8"/>',
+  waist: '<path d="M3 9h18v6H3zM7 9v6m10-6v6"/><path d="M11 12h2"/>',
+  dart: '<path d="m5 19 7-14 7 14M12 5v3m0 3v2m0 3v3"/>',
+  hem: '<path d="M4 5v14h16m-16-5h3m3 0h3m3 0h4"/>',
+  lining: '<path d="m12 4 8 4-8 4-8-4 8-4Zm-8 8 8 4 8-4m-16 4 8 4 8-4"/>',
+};
+
+function icon(name) {
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + iconPaths[name] + '</svg>';
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  })[character]);
+}
+
+function normalize(value) {
+  return value.toLowerCase().replace(/ё/g, "е").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+}
+
+const $ = selector => document.querySelector(selector);
+const { records, sections, sources, bibliography } = JSON.parse($("#catalog-data").textContent);
+const categories = new Map(sections.map(section => [section.id, section]));
+const orderedIds = ["patch", "invisible", "shirt-collar", "double-welt", "plain", "set-sleeve"];
+const ordered = [
+  ...orderedIds.map(id => records.find(item => item.id === id)),
+  ...records.filter(item => !orderedIds.includes(item.id)),
+];
+const index = ordered.map(item => ({
+  item,
+  title: normalize(item.title),
+  keywords: normalize(item.aliases),
+  words: normalize([item.title, item.aliases, categories.get(item.category).title, item.description, item.supplies, item.steps.join(" ")].join(" ")).split(" "),
+}));
+const query = $("#query");
+const cards = $("#cards");
+const nav = $("#categories");
+const dialog = $("#dialog");
+const dialogContent = $("#dialog-content");
+const favoriteButton = $("#favorites");
+const searchEndings = /(?:ами|ями|ыми|ими|ого|ему|ому|ая|яя|ой|ый|ий|ое|ее|ые|ие|ую|юю|ом|ям|ах|ам|ей|ов|ей|ую|ия|и|ы|а|я|у|ю|е|о)$/u;
+const ignoredWords = new Set(["с", "со", "в", "во", "без", "и", "для", "на", "как"]);
+const saved = readSaved();
+const counts = new Intl.PluralRules("ru");
+let currentCategory = "all";
+let favoritesOnly = false;
+let offlineReady = false;
+let opener;
+
+function readSaved() {
+  try {
+    const stored = JSON.parse(localStorage.getItem("atele.favorites") ?? "[]");
+    return new Set(Array.isArray(stored) ? stored : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function countText(count) {
+  const word = { one: "узел", few: "узла", many: "узлов", other: "узла" };
+  return count + " " + word[counts.select(count)];
+}
+
+function findRecords() {
+  const normalized = normalize(query.value);
+  const words = normalized.split(" ").filter(word => word && !ignoredWords.has(word));
+
+  return index
+    .filter(({ item }) => (currentCategory === "all" || item.category === currentCategory) && (!favoritesOnly || saved.has(item.id)))
+    .map(entry => {
+      if (!words.length) return { item: entry.item, score: 0 };
+
+      const score = words.map(word => {
+        const stem = word.replace(searchEndings, "");
+        const matches = text => (text === word || text.startsWith(word) || (stem.length >= 4 && text.startsWith(stem)));
+        if (entry.title.split(" ").some(matches)) return 8;
+        if (entry.keywords.split(" ").some(matches)) return 5;
+        return entry.words.some(matches) ? 1 : 0;
+      });
+
+      return {
+        item: entry.item,
+        score: score.includes(0) ? -1 : score.reduce((sum, value) => sum + value, 0) + (entry.title.includes(normalized) ? 12 : 0),
+      };
+    })
+    .filter(entry => entry.score >= 0)
+    .sort((a, b) => b.score - a.score)
+    .map(entry => entry.item);
+}
+
+function diagramMarkup(item) {
+  return '<canvas width="640" height="352" role="img" aria-label="' + escapeHtml(item.caption) + '"></canvas>';
+}
+
+function renderCategories() {
+  const sectionsWithAll = [{ id: "all", title: "Все узлы", icon: "grid" }, ...sections];
+  nav.innerHTML = sectionsWithAll.map(section => {
+    const count = section.id === "all" ? records.length : records.filter(item => item.category === section.id).length;
+    return '<button class="category" type="button" data-category="' + section.id + '" aria-pressed="false">'
+      + icon(section.icon) + '<span>' + escapeHtml(section.title) + '</span><span class="category-count">' + count + '</span></button>';
+  }).join("");
+}
+
+function render() {
+  const found = findRecords();
+  $("#clear").hidden = !query.value;
+  favoriteButton.setAttribute("aria-pressed", String(favoritesOnly));
+  for (const button of nav.querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button.dataset.category === currentCategory));
+  }
+  $("#results-title").textContent = favoritesOnly
+    ? (currentCategory === "all" ? "Избранное" : "Избранное · " + categories.get(currentCategory).title)
+    : (currentCategory === "all" ? "Все узлы" : categories.get(currentCategory).title);
+  $("#results-count").textContent = countText(found.length);
+  $("#empty").hidden = found.length > 0;
+  $("#empty-title").textContent = favoritesOnly && !query.value ? "Здесь пока пусто" : "Ничего не найдено";
+  $("#empty-text").textContent = favoritesOnly && !query.value
+    ? "Нажмите значок закладки на карточке, чтобы сохранить узел."
+    : "Попробуйте другое название или выберите «Все узлы».";
+  cards.innerHTML = found.map(item => {
+    const title = escapeHtml(item.title);
+    const label = escapeHtml(categories.get(item.category).cardLabel);
+    const isSaved = saved.has(item.id);
+    return '<article class="card"><button class="card-main" type="button" data-open="' + item.id
+      + '" aria-label="' + title + '">' + diagramMarkup(item) + '<div class="card-body"><div class="eyebrow">'
+      + label + '</div><h3>' + title + '</h3><p>' + escapeHtml(item.description)
+      + '</p></div></button><button type="button" class="icon-button card-bookmark" data-save="' + item.id
+      + '" aria-label="Избранное: ' + title + '" aria-pressed="' + isSaved + '">' + icon("bookmark") + '</button></article>';
+  }).join("");
+  renderDiagrams(found);
+}
+
+const diagramObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      drawDiagram(entry.target, entry.target.item);
+      diagramObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: "200px" })
+  : null;
+let observedCanvases = [];
+
+function renderDiagrams(found) {
+  observedCanvases.forEach(canvas => diagramObserver?.unobserve(canvas));
+  observedCanvases = Array.from(cards.querySelectorAll("canvas"));
+  observedCanvases.forEach((canvas, position) => {
+    const item = found[position];
+    if (diagramObserver && position >= 12) {
+      canvas.item = item;
+      diagramObserver.observe(canvas);
+    } else {
+      drawDiagram(canvas, item);
+    }
+  });
+}
+
+function toggleFavorite(id) {
+  const wasSaved = saved.delete(id);
+  if (!wasSaved) saved.add(id);
+  try {
+    localStorage.setItem("atele.favorites", JSON.stringify([...saved]));
+  } catch {
+    // The catalog stays usable even if the browser blocks storage.
+  }
+
+  if (favoritesOnly && wasSaved) {
+    render();
+    if (!dialog.open) (cards.querySelector("button") ?? $("#reset")).focus();
+  }
+
+  for (const button of document.querySelectorAll('[data-save="' + id + '"]')) {
+    button.setAttribute("aria-pressed", String(!wasSaved));
+    if (button.classList.contains("detail-save")) {
+      button.lastElementChild.textContent = wasSaved ? "В избранное" : "В избранном";
+    }
+  }
+  $("#announce").textContent = wasSaved ? "Удалено из избранного" : "Добавлено в избранное";
+}
+
+function openDialog(markup, button) {
+  opener = button;
+  dialogContent.innerHTML = markup;
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  $("#dialog-title").focus({ preventScroll: true });
+}
+
+function showDetail(item, button) {
+  const reference = sources[item.source];
+  const isSaved = saved.has(item.id);
+  openDialog(
+    '<div class="eyebrow">' + escapeHtml(categories.get(item.category).cardLabel) + '</div>'
+      + '<h2 class="detail-title" id="dialog-title" tabindex="-1">' + escapeHtml(item.title) + '</h2>'
+      + '<p class="detail-desc">' + escapeHtml(item.description) + '</p>'
+      + '<button class="button detail-save" type="button" data-save="' + item.id + '" aria-pressed="' + isSaved + '">'
+      + icon("bookmark") + '<span>' + (isSaved ? "В избранном" : "В избранное") + '</span></button>'
+      + '<figure class="detail-figure">' + diagramMarkup(item) + '<figcaption>' + escapeHtml(item.caption) + '</figcaption>'
+      + (recipes[item.id].some(([kind]) => kind === "stitch")
+        ? '<div class="legend"><span class="legend-key"></span>Красный пунктир — линия строчки</div>' : "")
+      + '</figure><h3 class="detail-label">Что понадобится</h3><p class="detail-section">' + escapeHtml(item.supplies) + '</p>'
+      + '<h3 class="detail-label">Последовательность обработки</h3><ol class="steps detail-section">'
+      + item.steps.map(step => '<li>' + escapeHtml(step) + '</li>').join("") + '</ol>'
+      + '<div class="quality"><h3 class="detail-label">Контроль качества</h3><p class="detail-section">'
+      + escapeHtml(item.quality) + '</p></div><a class="source" href="' + reference.url + '" target="_blank" rel="noopener">'
+      + escapeHtml(reference.label) + '</a>',
+    button,
+  );
+  drawDiagram(dialog.querySelector("canvas"), item);
+}
+
+function updateOfflineStatus() {
+  const status = $("#offline-status");
+  if (status) {
+    status.textContent = offlineReady
+      ? "Каталог сохранён на устройстве и доступен без сети."
+      : "Для загрузки каталога откройте приложение при подключении к интернету.";
+  }
+}
+
+function resetCatalog() {
+  query.value = "";
+  currentCategory = "all";
+  favoritesOnly = false;
+  render();
+}
+
+for (const element of document.querySelectorAll("[data-icon]")) element.innerHTML = icon(element.dataset.icon);
+renderCategories();
+render();
+
+$(".brand").addEventListener("click", event => {
+  event.preventDefault();
+  resetCatalog();
+  window.scrollTo(0, 0);
+});
+$(".search").addEventListener("submit", event => {
+  event.preventDefault();
+  query.blur();
+  $("#results-head").scrollIntoView({ block: "start" });
+});
+query.addEventListener("input", render);
+$("#clear").addEventListener("click", () => {
+  query.value = "";
+  render();
+  query.focus();
+});
+$("#reset").addEventListener("click", resetCatalog);
+nav.addEventListener("click", event => {
+  const button = event.target.closest("[data-category]");
+  if (!button) return;
+  currentCategory = button.dataset.category;
+  render();
+});
+favoriteButton.addEventListener("click", () => {
+  favoritesOnly = !favoritesOnly;
+  currentCategory = "all";
+  query.value = "";
+  render();
+  $("#results-head").scrollIntoView({ block: "nearest" });
+});
+
+cards.addEventListener("click", event => {
+  const openButton = event.target.closest("[data-open]");
+  const saveButton = event.target.closest("[data-save]");
+  if (openButton) showDetail(records.find(item => item.id === openButton.dataset.open), openButton);
+  if (saveButton) toggleFavorite(saveButton.dataset.save);
+});
+dialog.addEventListener("click", event => {
+  if (event.target === dialog || event.target.closest(".close-dialog")) dialog.close();
+  const saveButton = event.target.closest("[data-save]");
+  if (saveButton) toggleFavorite(saveButton.dataset.save);
+});
+dialog.addEventListener("close", () => {
+  if (opener?.isConnected) opener.focus({ preventScroll: true });
+  else favoriteButton.focus({ preventScroll: true });
+});
+$("#install").addEventListener("click", event => {
+  const instructions = location.protocol === "file:"
+    ? '<p class="detail-desc">Чтобы добавить приложение на iPhone, откройте опубликованную версию в Safari. Этот HTML-файл включает весь каталог и открывается в браузере компьютера.</p>'
+    : '<ol class="steps detail-section"><li>Откройте справочник в Safari на iPhone.</li><li>В меню «Поделиться» выберите «На экран „Домой“».</li><li>Включите «Открыть как веб-приложение» и нажмите «Добавить».</li></ol><p id="offline-status" class="offline-status"></p>';
+  openDialog('<h2 class="detail-title" id="dialog-title" tabindex="-1">Установка на iPhone</h2>'
+    + instructions + '<a class="source" href="https://support.apple.com/ru-ru/guide/iphone/iphea86e5236/ios" target="_blank" rel="noopener">Инструкция Apple</a>', event.currentTarget);
+  updateOfflineStatus();
+});
+$("#about").addEventListener("click", event => {
+  openDialog('<h2 class="detail-title" id="dialog-title" tabindex="-1">О справочнике</h2>'
+    + '<p class="detail-desc">В каталоге ' + countText(records.length) + ' в ' + sections.length + ' разделах. Схемы и инструкции составлены для этого справочника. Размеры припусков и последовательность сборки уточняйте по выкройке и свойствам ткани.</p>'
+    + '<h3 class="detail-label">Учебные материалы</h3><ul class="source-list">'
+    + bibliography.map(reference => '<li><a href="' + reference.url + '" target="_blank" rel="noopener">'
+      + escapeHtml(reference.label) + '</a></li>').join("") + '</ul>', event.currentTarget);
+});
+
+if (location.protocol !== "file:" && "serviceWorker" in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register("./sw.js").then(() => navigator.serviceWorker.ready).then(() => {
+    offlineReady = true;
+    updateOfflineStatus();
+  }).catch(() => {
+    offlineReady = false;
+  });
+}
+
+function initStudio() {
+  const studio = $("#studio");
+  const reference = $("#reference");
+  const config = $("#garment-config");
+  const plan = $("#assembly-plan");
+  const recognition = $("#recognition");
+  const photoError = $("#photo-error");
+  const photo = $("#cut-preview");
+  const photoStart = $("#photo-start");
+  const photoLoaded = $("#photo-loaded");
+  const samplePicker = $("#examples");
+  const gallery = $("#gallery-input");
+  const camera = $("#camera-input");
+  const wardrobeQuery = $("#wardrobe-query");
+  const response = $("#suggestions");
+  const garmentName = $("#garment-name");
+  const manualMessage = $("#manual-message");
+  const manualMatches = $("#manual-matches");
+  const marker = $("#sample-background");
+  const wardrobeCards = $("#wardrobe-cards");
+  const filters = $("#wardrobe-filters");
+  const garments = new Map(menswear.map(garment => [garment.id, garment]));
+  const references = new Map(records.map(item => [item.id, item]));
+  const examples = { shirt: "Сорочка", trousers: "Брюки", vest: "Жилет", tie: "Галстук", bow: "Бабочка", knit: "Футболка" };
+  const localProgressKey = "atele.assembly-progress";
+  let filter = "all";
+  let activeGarment;
+  let treatments = {};
+  let plannedSteps = [];
+  let completed = new Set();
+  let original;
+  let analysisVersion = 0;
+  let choosingBackground = false;
+  let activeView;
+
+  function showView() {
+    const pane = location.hash === "#reference" || location.hash === "#catalog" ? "reference" : "studio";
+    if (pane === activeView) return;
+    activeView = pane;
+    studio.hidden = pane !== "studio";
+    reference.hidden = pane !== "reference";
+    $("#studio-link").setAttribute("aria-current", pane === "studio" ? "page" : "false");
+    $("#reference-link").setAttribute("aria-current", pane === "reference" ? "page" : "false");
+    window.scrollTo(0, 0);
+  }
+
+  function progress(stage) {
+    for (const element of studio.querySelectorAll("[data-stage]")) {
+      element.setAttribute("aria-current", element.dataset.stage === stage ? "step" : "false");
+    }
+  }
+
+  function chooseButton(garment, primary = false) {
+    const variant = primary ? " primary" : " outline";
+    return '<button class="button' + variant + '" type="button" data-garment="' + garment.id + '">'
+      + escapeHtml(garment.name) + "</button>";
+  }
+
+  function artMarkup(garment) {
+    return '<canvas width="640" height="352" role="img" aria-label="Схема изделия. '
+      + escapeHtml(garment.name) + '"></canvas>';
+  }
+
+  function garmentMatches(value, group = "all") {
+    const text = normalize(value);
+    const tokens = text.split(" ").filter(word => word.length > 1 && !ignoredWords.has(word));
+    return menswear.filter(item => group === "all" || item.group === group)
+      .map(item => {
+        if (!tokens.length) return { item, score: 0 };
+        const title = normalize(item.name);
+        const aliases = normalize(item.aliases);
+        const points = tokens.map(token => {
+          const stem = token.replace(searchEndings, "");
+          const match = list => list.split(" ").some(word => word === token || word.startsWith(token)
+            || (stem.length >= 4 && word.startsWith(stem)));
+          if (match(title)) return 4;
+          return match(aliases) ? 2 : 0;
+        });
+        const score = points.includes(0) ? -1 : points.reduce((a, b) => a + b, 0) + (title.includes(text) ? 10 : 0);
+        return { item, score };
+      }).filter(entry => entry.score >= 0)
+      .sort((a, b) => b.score - a.score).map(({ item }) => item);
+  }
+
+  function renderWardrobe() {
+    const found = garmentMatches(wardrobeQuery.value, filter);
+    $("#wardrobe-empty").hidden = found.length > 0;
+    for (const button of filters.querySelectorAll("button")) button.setAttribute("aria-pressed", String(button.dataset.group === filter));
+    wardrobeCards.innerHTML = found.map(item => '<article class="garment-card">'
+      + artMarkup(item) + '<div class="garment-card-body"><h3><button data-garment="' + item.id
+      + '" type="button">' + escapeHtml(item.name) + '</button></h3><p>' + escapeHtml(item.desc) + '</p></div></article>').join("");
+    wardrobeCards.querySelectorAll("canvas").forEach((canvas, index) => drawGarment(canvas, found[index]));
+  }
+
+  function setPhotoError(message) {
+    photoError.textContent = message;
+    photoError.hidden = !message;
+  }
+
+  function clearSelection() {
+    activeGarment = undefined;
+    config.hidden = true;
+    plan.hidden = true;
+  }
+
+  function recognitionChoices(result) {
+    const defaults = {
+      trousers: ["tailored", "chinos", "jeans", "cargo-pants", "joggers", "lounge-pants"],
+      shorts: ["bermuda"],
+      shirt: result.shortSleeves ? ["short-shirt", "dress-shirt", "band-shirt", "overshirt"] : ["dress-shirt", "band-shirt", "overshirt", "short-shirt"],
+      knit: result.shortSleeves ? ["tee", "polo", "henley", "sweatshirt", "raglan-tee"] : ["sweatshirt", "raglan-tee", "henley", "tee", "polo"],
+      hoodie: ["hoodie", "zip-hoodie"],
+      vest: ["suit-vest", "work-vest"],
+      tie: ["necktie"],
+      bow: ["self-bow", "pre-bow"],
+    };
+    const [main, ...others] = result.candidates;
+    return main ? defaults[main].slice(0, 4).concat(others.map(family => defaults[family][0])) : [];
+  }
+
+  function drawPreview(result) {
+    const ratio = imageScale(original.width, original.height, 640, 450);
+    const width = Math.round(original.width * ratio);
+    const height = Math.round(original.height * ratio);
+    photo.width = width;
+    photo.height = height;
+    const screen = photo.getContext("2d");
+    screen.drawImage(original, 0, 0, width, height);
+    screen.strokeStyle = "#fff8d5";
+    screen.lineWidth = 2;
+    screen.setLineDash([5, 3]);
+    screen.shadowBlur = 2;
+    screen.shadowColor = "#30211c";
+    const scaleX = width / original.width;
+    const scaleY = height / original.height;
+    for (const { bounds: [left, top, right, bottom] } of result.pieces) {
+      screen.strokeRect(left * scaleX, top * scaleY, (right - left) * scaleX, (bottom - top) * scaleY);
+    }
+  }
+
+  function imageScale(width, height, maxWidth, maxHeight) {
+    return Math.min(maxWidth / width, maxHeight / height, 1);
+  }
+
+  function useImage(image, width, height) {
+    const ratio = imageScale(width, height, 340, 340);
+    original = document.createElement("canvas");
+    original.width = Math.max(1, Math.round(width * ratio));
+    original.height = Math.max(1, Math.round(height * ratio));
+    const pixels = original.getContext("2d", { willReadFrequently: true });
+    pixels.fillStyle = "#fff";
+    pixels.fillRect(0, 0, original.width, original.height);
+    pixels.drawImage(image, 0, 0, original.width, original.height);
+    analyze();
+  }
+
+  function analyze(anchor) {
+    if (!original) return;
+    clearSelection();
+    choosingBackground = false;
+    photo.classList.remove("pick-background");
+    const version = ++analysisVersion;
+    photoStart.hidden = true;
+    photoLoaded.hidden = false;
+    recognition.hidden = false;
+    marker.hidden = true;
+    response.innerHTML = "";
+    garmentName.value = "";
+    manualMatches.innerHTML = "";
+    manualMessage.hidden = true;
+    $("#recognition-message").textContent = "Сравниваем контуры деталей на фото…";
+    drawPreview({ pieces: [] });
+    progress("choice");
+    setTimeout(() => {
+      if (version !== analysisVersion || !original) return;
+      try {
+        const data = original.getContext("2d").getImageData(0, 0, original.width, original.height);
+        const result = identifyCut(data, anchor);
+        drawPreview(result);
+        const options = recognitionChoices(result);
+        const message = options.length
+          ? "Предположение по форме деталей. Выберите подходящий вариант. Если вашего изделия нет, введите название."
+          : "По этому фото не получилось подобрать изделие. Введите название или укажите однотонный участок стола для повторной проверки.";
+        $("#recognition-message").textContent = message;
+        response.innerHTML = options.map((id, i) => chooseButton(garments.get(id), i === 0)).join("");
+      } catch {
+        $("#recognition-message").textContent = "Не удалось проанализировать снимок. Введите название изделия, чтобы продолжить.";
+      }
+      marker.hidden = false;
+      if (window.matchMedia("(max-width: 720px)").matches) recognition.scrollIntoView({ block: "nearest" });
+    }, 40);
+  }
+
+  function loadPhoto(file) {
+    if (!file) return;
+    setPhotoError("");
+    if (file.type && !file.type.startsWith("image/")) {
+      setPhotoError("Выберите изображение из галереи.");
+      return;
+    }
+    if (file.size > 30 * 1024 * 1024) {
+      setPhotoError("Фото больше 30 МБ. Выберите снимок меньшего размера.");
+      return;
+    }
+    const version = ++analysisVersion;
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => {
+      URL.revokeObjectURL(url);
+      if (version !== analysisVersion) return;
+      try {
+        useImage(image, image.naturalWidth, image.naturalHeight);
+      } catch {
+        setPhotoError("Не удалось открыть фото. Попробуйте снимок в JPEG или PNG.");
+      }
+    };
+    image.onerror = () => {
+      URL.revokeObjectURL(url);
+      if (version === analysisVersion) setPhotoError("Браузер не открыл этот снимок. Попробуйте JPEG, PNG или сделайте новый снимок.");
+    };
+    image.src = url;
+  }
+
+  function openSample(family) {
+    setPhotoError("");
+    const sample = document.createElement("canvas");
+    sample.width = 320;
+    sample.height = 220;
+    drawCutSample(sample.getContext("2d"), family);
+    useImage(sample, 320, 220);
+  }
+
+  function selectGarment(garment) {
+    activeGarment = garment;
+    treatments = Object.fromEntries(garment.options.map(group => [group.id, group.options[0].id]));
+    config.hidden = false;
+    plan.hidden = true;
+    progress("choice");
+    const controls = garment.options.map(group => '<div class="treatment"><label for="option-' + group.id + '">'
+      + escapeHtml(group.label) + '</label><select data-option="' + group.id + '" id="option-' + group.id + '">'
+      + group.options.map(option => '<option value="' + option.id + '">' + escapeHtml(option.label) + '</option>').join("")
+      + '</select></div>').join("");
+    $("#config-body").innerHTML = '<div class="config-header"><div><div class="eyebrow">'
+      + escapeHtml(garmentGroups[garment.group]) + '</div><h2 id="config-title" tabindex="-1">'
+      + escapeHtml(garment.name) + '</h2><p class="muted">' + escapeHtml(garment.desc)
+      + '</p><p class="config-pieces"><strong>Проверьте детали кроя.</strong> ' + escapeHtml(garment.pieces)
+      + '</p></div><div class="config-image">' + artMarkup(garment) + '</div></div>'
+      + (controls ? '<div class="treatments">' + controls + '</div><p class="config-note" id="option-hints"></p>' : "")
+      + '<button id="build-plan" class="button primary" type="button">Составить план сборки</button>';
+    drawGarment(config.querySelector("canvas"), garment);
+    renderHints();
+    $("#config-title").focus({ preventScroll: true });
+    config.scrollIntoView({ block: "start" });
+  }
+
+  function renderHints() {
+    const target = $("#option-hints");
+    if (!target) return;
+    const hints = activeGarment.options.map(group => group.options.find(option => option.id === treatments[group.id])?.hint).filter(Boolean);
+    target.textContent = ["Сверьте выбранную обработку с деталями вашей выкройки.", ...hints].join(" ");
+  }
+
+  function progressKey() {
+    return activeGarment.id + "/" + Object.values(treatments).join("/");
+  }
+
+  function allProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(localProgressKey) ?? "{}") ?? {};
+    } catch {
+      return {};
+    }
+  }
+
+  function updatePlanProgress() {
+    $("#plan-progress").textContent = "Выполнено " + completed.size + " из " + plannedSteps.length;
+    $("#plan-bar").style.width = (completed.size / plannedSteps.length * 100) + "%";
+  }
+
+  function buildPlan(shouldScroll) {
+    plannedSteps = assembleSteps(activeGarment, treatments);
+    const savedSteps = allProgress()[progressKey()];
+    completed = new Set(Array.isArray(savedSteps) ? savedSteps.filter(id => plannedSteps.some(step => step.id === id)) : []);
+    const rows = plannedSteps.map((step, index) => {
+      const item = references.get(step.node);
+      const image = item ? '<button class="step-art" type="button" data-detail="' + item.id + '" aria-label="Открыть узел. '
+        + escapeHtml(item.title) + '">' + diagramMarkup(item) + '</button>' : "";
+      return '<li class="plan-step"><input type="checkbox" id="step-' + step.id + '" data-complete="' + step.id
+        + '"' + (completed.has(step.id) ? " checked" : "") + '><div' + (image ? ' class="step-card"' : "")
+        + '><div><label for="step-' + step.id + '">' + (index + 1) + '. ' + escapeHtml(step.title)
+        + '</label><p>' + escapeHtml(step.action) + '</p><p class="step-quality"><strong>Проверьте.</strong> '
+        + escapeHtml(step.check) + '</p></div>' + image + '</div></li>';
+    }).join("");
+    const links = activeGarment.sources.map(key => garmentSources[key]).map(([label, url]) => '<li><a href="'
+      + escapeHtml(url) + '" target="_blank" rel="noopener">' + escapeHtml(label) + '</a></li>').join("");
+    $("#plan-body").innerHTML = '<div class="plan-heading"><div><h2 id="plan-title" tabindex="-1">Порядок сборки</h2>'
+      + '<p class="plan-caption">' + escapeHtml(activeGarment.name) + '</p>'
+      + '<p class="plan-caption" id="plan-progress" role="status"></p><div class="plan-bar" aria-hidden="true"><span id="plan-bar"></span></div>'
+      + '</div></div><ol class="plan-list">' + rows + '</ol>'
+      + '<details class="plan-sources"><summary>Учебные материалы и фотографии пошива</summary>'
+      + '<ul class="source-list">' + links + '</ul></details>';
+    for (const art of plan.querySelectorAll("[data-detail]")) drawDiagram(art.querySelector("canvas"), references.get(art.dataset.detail));
+    plan.hidden = false;
+    progress("plan");
+    updatePlanProgress();
+    if (shouldScroll) {
+      $("#plan-title").focus({ preventScroll: true });
+      plan.scrollIntoView({ block: "start" });
+    }
+  }
+
+  window.addEventListener("hashchange", showView);
+  $(".brand").addEventListener("click", () => { location.hash = "studio"; showView(); });
+  $("#favorites").addEventListener("click", () => { location.hash = "reference"; showView(); });
+  showView();
+  progress("photo");
+
+  filters.innerHTML = [["all", "Все изделия"], ...Object.entries(garmentGroups)].map(([id, title]) =>
+    '<button class="category" type="button" data-group="' + id + '" aria-pressed="false">' + escapeHtml(title) + '</button>').join("");
+  renderWardrobe();
+  wardrobeQuery.addEventListener("input", renderWardrobe);
+  filters.addEventListener("click", event => {
+    const button = event.target.closest("[data-group]");
+    if (button) { filter = button.dataset.group; renderWardrobe(); }
+  });
+  studio.addEventListener("click", event => {
+    const choiceButton = event.target.closest("[data-garment]");
+    if (choiceButton) selectGarment(garments.get(choiceButton.dataset.garment));
+  });
+  $("#shoot").addEventListener("click", () => camera.click());
+  $("#shoot-again").addEventListener("click", () => camera.click());
+  $("#pick").addEventListener("click", () => gallery.click());
+  $("#replace-photo").addEventListener("click", () => gallery.click());
+  for (const input of [camera, gallery]) {
+    input.addEventListener("change", () => { loadPhoto(input.files?.[0]); input.value = ""; });
+  }
+  $("#remove-photo").addEventListener("click", () => {
+    analysisVersion++;
+    original = undefined;
+    choosingBackground = false;
+    photoStart.hidden = false;
+    photoLoaded.hidden = true;
+    recognition.hidden = true;
+    photo.width = 1;
+    photo.height = 1;
+    setPhotoError("");
+    clearSelection();
+    progress("photo");
+  });
+  const drop = $("#photo-drop");
+  drop.addEventListener("dragover", event => { event.preventDefault(); drop.classList.add("dragging"); });
+  drop.addEventListener("dragleave", () => drop.classList.remove("dragging"));
+  drop.addEventListener("drop", event => {
+    event.preventDefault();
+    drop.classList.remove("dragging");
+    loadPhoto(event.dataTransfer?.files[0]);
+  });
+  document.addEventListener("paste", event => {
+    if (studio.hidden) return;
+    const file = [...(event.clipboardData?.files ?? [])].find(item => item.type.startsWith("image/"));
+    if (file) { event.preventDefault(); loadPhoto(file); }
+  });
+  $("#sample-button").addEventListener("click", () => {
+    samplePicker.hidden = !samplePicker.hidden;
+    $("#sample-button").setAttribute("aria-expanded", String(!samplePicker.hidden));
+  });
+  samplePicker.innerHTML = Object.entries(examples).map(([id, title]) => '<button class="button outline" type="button" data-demo="'
+    + id + '">' + escapeHtml(title) + '</button>').join("");
+  samplePicker.addEventListener("click", event => {
+    const button = event.target.closest("[data-demo]");
+    if (button) openSample(button.dataset.demo);
+  });
+  marker.addEventListener("click", () => {
+    choosingBackground = true;
+    photo.classList.add("pick-background");
+    $("#recognition-message").textContent = "Коснитесь на фото свободного участка стола рядом с деталями.";
+    photo.scrollIntoView({ block: "nearest" });
+  });
+  photo.addEventListener("click", event => {
+    if (!choosingBackground || !original) return;
+    const box = photo.getBoundingClientRect();
+    const scale = Math.min(box.width / original.width, box.height / original.height);
+    const shownWidth = original.width * scale;
+    const shownHeight = original.height * scale;
+    const x = Math.floor((event.clientX - box.left - (box.width - shownWidth) / 2) / scale);
+    const y = Math.floor((event.clientY - box.top - (box.height - shownHeight) / 2) / scale);
+    if (x >= 0 && x < original.width && y >= 0 && y < original.height) analyze({ x, y });
+  });
+  $("#manual-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const value = garmentName.value.trim();
+    const options = value ? garmentMatches(value).slice(0, 6) : [];
+    manualMatches.innerHTML = options.map((item, index) => chooseButton(item, index === 0)).join("");
+    manualMessage.hidden = false;
+    manualMessage.textContent = options.length ? "Выберите нужное изделие из результатов."
+      : value ? "Такого названия пока нет. Попробуйте более общее название или выберите изделие из каталога ниже."
+        : "Введите название изделия.";
+  });
+  config.addEventListener("change", event => {
+    const select = event.target.closest("[data-option]");
+    if (select) {
+      treatments[select.dataset.option] = select.value;
+      renderHints();
+      if (!plan.hidden) buildPlan(false);
+    }
+  });
+  config.addEventListener("click", event => {
+    if (event.target.closest("#build-plan")) buildPlan(true);
+  });
+  plan.addEventListener("click", event => {
+    const button = event.target.closest("[data-detail]");
+    if (button) showDetail(references.get(button.dataset.detail), button);
+  });
+  plan.addEventListener("change", event => {
+    const box = event.target.closest("[data-complete]");
+    if (!box) return;
+    if (box.checked) completed.add(box.dataset.complete);
+    else completed.delete(box.dataset.complete);
+    try {
+      localStorage.setItem(localProgressKey, JSON.stringify({ ...allProgress(), [progressKey()]: [...completed] }));
+    } catch {
+      // Checkboxes remain active in the current page if storage is unavailable.
+    }
+    updatePlanProgress();
+  });
+}
+
+initStudio();
+
+})();</script>
+</body>
+</html>
